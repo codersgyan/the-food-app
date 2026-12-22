@@ -1,0 +1,22 @@
+MULT=350  orders/s=29.167  visits/s=72.92  tablets=50  tablet polls=17500 every 10s  duration=3m
+
+request        count     req/s    p50 ms   p95 ms   p99 ms   max ms   failed
+login            1365       6.6       332      490      503      509    14.87%
+verify           1365       6.6       778      973     1021     1125    14.21%
+me              12770      61.6       913     1078     1120     1165    13.00%
+near            11110      53.6       450      550      576     2259    13.56%
+menu            31818     153.5       875     1070     1112     1164    12.20%
+order            2311      11.1       429      549      569      626    11.51%
+pay              2045       9.9      1709     2113     2163     2248     9.78%
+status           2401      11.6       471     1065     1097     1154     9.20%
+tablet_poll    310434    1497.6       471      559     1025    60000     8.21%
+accept          76418     368.6      1465     1624     1667     4343     1.24%
+ready            1607       7.8      1413     1611     1648     1693     1.12%
+ALL            453644    2188.4       496     1552     1652    60000     7.62%
+
+orders placed 2045, paid 1624, cooked 1589
+payment time p50 2544 ms, p99 7691 ms
+dropped iterations (k6 couldn't start a visit on time) 4729
+max VUs 4756
+
+time="2026-12-21T11:00:50Z" level=error msg="thresholds on metrics 'http_req_duration, http_req_duration{name:accept}, http_req_duration{name:menu}, http_req_duration{name:me}, http_req_duration{name:pay}, http_req_duration{name:ready}, http_req_duration{name:status}, http_req_duration{name:tablet_poll}, http_req_duration{name:verify}, http_req_failed, http_req_failed{name:accept}, http_req_failed{name:login}, http_req_failed{name:menu}, http_req_failed{name:me}, http_req_failed{name:near}, http_req_failed{name:order}, http_req_failed{name:pay}, http_req_failed{name:ready}, http_req_failed{name:status}, http_req_failed{name:tablet_poll}, http_req_failed{name:verify}' have been crossed"

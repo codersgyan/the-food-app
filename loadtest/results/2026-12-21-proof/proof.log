@@ -1,0 +1,1408 @@
+proof started 2026-12-21T10:11:04Z
+== 1. the dinner rush at launch
+copying the scripts
+removing orders from earlier tests, and refreshing Postgres's statistics
+recording the setup
+starting the monitors
+warming up for a minute at 1x (not recorded)
+=== step 1x (3m)
+MULT=1  orders/s=0.083  visits/s=0.21  tablets=50  tablet polls=50 every 10s  duration=3m
+
+request        count     req/s    p50 ms   p95 ms   p99 ms   max ms   failed
+login               4       0.0       309      470      491      496     0.00%
+verify              4       0.0       410      478      481      482     0.00%
+me                 38       0.2       1.9      2.4      2.6      2.7     0.00%
+near               38       0.2       1.3      1.5      1.5      1.5     0.00%
+menu              152       0.8       1.5      2.2      3.1      4.0     0.00%
+order              18       0.1       3.3      3.8      4.0      4.0     0.00%
+pay                18       0.1       3.8      4.8      5.1      5.2     0.00%
+status             36       0.2       1.4      1.6      2.1      2.4     0.00%
+tablet_poll       901       4.9       1.5      1.8      2.3      5.7     0.00%
+accept             17       0.1       2.3      2.4      2.5      2.5     0.00%
+ready              17       0.1       2.1      2.2      2.2      2.2     0.00%
+ALL              1243       6.7       1.5      2.4      5.0      496     0.00%
+
+orders placed 18, paid 18, cooked 17
+payment time p50 2004 ms, p99 2005 ms
+dropped iterations (k6 couldn't start a visit on time) 0
+max VUs 10
+
+6.7 req/s, menu p99 3 ms, failed 0% (orders 0%), dropped 0%, nginx errors 0: passed
+results in results/2026-12-21-proof/01-dinner-rush
+01-dinner-rush: last passed 1, first failed none
+== 2. more traffic until it breaks
+copying the scripts
+removing orders from earlier tests, and refreshing Postgres's statistics
+recording the setup
+starting the monitors
+warming up for a minute at 1x (not recorded)
+=== step 2x (3m)
+MULT=2  orders/s=0.167  visits/s=0.42  tablets=50  tablet polls=100 every 10s  duration=3m
+
+request        count     req/s    p50 ms   p95 ms   p99 ms   max ms   failed
+login               5       0.0       313      463      479      483     0.00%
+verify              5       0.0       384      431      434      434     0.00%
+me                 76       0.4       1.5      2.4      2.5      2.6     0.00%
+near               76       0.4       1.3      1.4      2.1      2.1     0.00%
+menu              304       1.6       1.4      1.8      2.4      3.5     0.00%
+order              25       0.1       3.1      3.7      5.5      6.1     0.00%
+pay                25       0.1       3.8      4.1      5.4      5.8     0.00%
+status             50       0.3       1.3      1.6      2.3      2.4     0.00%
+tablet_poll      1801       9.7       1.4      1.7      2.5      5.7     0.00%
+accept             24       0.1       2.3      2.4      2.5      2.5     0.00%
+ready              24       0.1       2.1      2.2      2.3      2.3     0.00%
+ALL              2415      13.0       1.4      2.3      3.9      483     0.00%
+
+orders placed 25, paid 25, cooked 24
+payment time p50 2004 ms, p99 2006 ms
+dropped iterations (k6 couldn't start a visit on time) 0
+max VUs 12
+
+13 req/s, menu p99 2 ms, failed 0% (orders 0%), dropped 0%, nginx errors 0: passed
+=== step 5x (3m)
+MULT=5  orders/s=0.417  visits/s=1.04  tablets=50  tablet polls=250 every 10s  duration=3m
+
+request        count     req/s    p50 ms   p95 ms   p99 ms   max ms   failed
+login              17       0.1       300      456      480      486     0.00%
+verify             17       0.1       321      470      491      497     0.00%
+me                188       1.0       1.5      2.1      2.5      3.4     0.00%
+near              188       1.0       1.2      1.4      1.9      2.2     0.00%
+menu              752       4.0       1.3      1.6      2.2      3.8     0.00%
+order              86       0.5       2.9      3.5      3.9      4.6     0.00%
+pay                86       0.5       3.6      4.1      6.7      7.8     0.00%
+status            172       0.9       1.3      1.6      2.2      3.7     0.00%
+tablet_poll      4501      24.0       1.3      1.6      2.4      5.8     0.00%
+accept             82       0.4       2.2      2.4      3.5      3.9     0.00%
+ready              82       0.4       2.1      2.4      3.3      4.2     0.00%
+ALL              6171      32.9       1.3      2.2      3.9      497     0.00%
+
+orders placed 86, paid 86, cooked 82
+payment time p50 2004 ms, p99 2005 ms
+dropped iterations (k6 couldn't start a visit on time) 0
+max VUs 29
+
+32.9 req/s, menu p99 2 ms, failed 0% (orders 0%), dropped 0%, nginx errors 0: passed
+=== step 10x (3m)
+MULT=10  orders/s=0.833  visits/s=2.08  tablets=50  tablet polls=500 every 10s  duration=3m
+
+request        count     req/s    p50 ms   p95 ms   p99 ms   max ms   failed
+login              34       0.2       350      466      487      491     0.00%
+verify             34       0.2       319      455      495      499     0.00%
+me                376       2.0       1.5      2.0      2.6      3.9     0.00%
+near              376       2.0       1.1      1.4      1.8      2.0     0.00%
+menu             1504       8.0       1.3      1.9      2.2      5.7     0.00%
+order             144       0.8       2.8      3.8      4.4      5.0     0.00%
+pay               144       0.8       3.6      4.2      4.7      5.4     0.00%
+status            288       1.5       1.2      1.8      2.3      3.7     0.00%
+tablet_poll      9000      47.7       1.3      1.5      2.2      5.7     0.00%
+accept            135       0.7       2.2      2.4      2.6      3.2     0.00%
+ready             135       0.7       2.0      2.5      3.0      3.1     0.00%
+ALL             12170      64.5       1.3      2.1      4.0      499     0.00%
+
+orders placed 144, paid 144, cooked 135
+payment time p50 2004 ms, p99 2006 ms
+dropped iterations (k6 couldn't start a visit on time) 0
+max VUs 57
+
+64.5 req/s, menu p99 2 ms, failed 0% (orders 0%), dropped 0%, nginx errors 0: passed
+=== step 20x (3m)
+MULT=20  orders/s=1.667  visits/s=4.17  tablets=50  tablet polls=1000 every 10s  duration=3m
+
+request        count     req/s    p50 ms   p95 ms   p99 ms   max ms   failed
+login              71       0.4       360      474      491      499     0.00%
+verify             71       0.4       365      492      500      502     0.00%
+me                751       4.0       1.2      1.8      2.1      5.7     0.00%
+near              751       4.0       1.0      1.5      1.8      4.1     0.00%
+menu             3004      15.9       1.2      1.9      2.2      5.7     0.00%
+order             316       1.7       2.7      3.8      4.8       10     0.00%
+pay               316       1.7       3.5      4.3      5.0      5.9     0.00%
+status            632       3.3       1.1      1.7      2.2      4.3     0.00%
+tablet_poll     18000      95.1       1.1      1.3      1.9      5.9     0.00%
+accept            302       1.6       2.1      2.5      3.1      5.4     0.00%
+ready             302       1.6       2.0      2.4      3.1      5.1     0.00%
+ALL             24516     129.5       1.1      2.1      3.9      502     0.00%
+
+orders placed 316, paid 316, cooked 302
+payment time p50 2004 ms, p99 2006 ms
+dropped iterations (k6 couldn't start a visit on time) 0
+max VUs 113
+
+129.5 req/s, menu p99 2 ms, failed 0% (orders 0%), dropped 0%, nginx errors 0: passed
+=== step 50x (3m)
+MULT=50  orders/s=4.167  visits/s=10.42  tablets=50  tablet polls=2500 every 10s  duration=3m
+
+request        count     req/s    p50 ms   p95 ms   p99 ms   max ms   failed
+login             184       1.0       331      480      495      501     0.00%
+verify            184       1.0       349      489      495      497     0.00%
+me               1876       9.9       1.0      1.7      2.2      5.7     0.00%
+near             1876       9.9       1.0      1.5      2.1      5.3     0.00%
+menu             7504      39.5       1.2      1.9      2.5       11     0.00%
+order             751       4.0       2.9      3.9      5.4      8.0     0.00%
+pay               751       4.0       3.7      4.6      5.9      7.5     0.00%
+status           1502       7.9       1.1      1.8      2.4      5.7     0.00%
+tablet_poll     45001     236.8       1.0      1.2      1.9      9.1     0.00%
+accept            705       3.7       2.1      2.6      3.4      6.1     0.00%
+ready             705       3.7       2.4      3.0      3.5      6.7     0.00%
+ALL             61039     321.2       1.0      2.2      4.2      501     0.00%
+
+orders placed 751, paid 751, cooked 705
+payment time p50 2004 ms, p99 2006 ms
+dropped iterations (k6 couldn't start a visit on time) 0
+max VUs 282
+
+321.2 req/s, menu p99 3 ms, failed 0% (orders 0%), dropped 0%, nginx errors 0: passed
+=== step 100x (3m)
+MULT=100  orders/s=8.333  visits/s=20.83  tablets=50  tablet polls=5000 every 10s  duration=3m
+
+request        count     req/s    p50 ms   p95 ms   p99 ms   max ms   failed
+login             389       2.0       340      482      495      501     0.00%
+verify            389       2.0       346      485      497      500     0.00%
+me               3750      19.8       1.4      2.2      3.0      7.9     0.00%
+near             3750      19.8       1.1      1.7      2.4      6.6     0.00%
+menu            15000      79.0       1.5      2.2      3.1      8.0     0.00%
+order            1529       8.1       3.3      4.5      5.5     10.0     0.00%
+pay              1529       8.1       3.9      5.3      6.6       12     0.00%
+status           3056      16.1       1.4      2.0      3.0      8.2     0.00%
+tablet_poll     90001     474.2       1.0      1.4      2.2      7.7     0.00%
+accept           1449       7.6       2.4      3.3      3.9      9.2     0.00%
+ready            1449       7.6       2.5      3.4      4.0      8.1     0.00%
+ALL            122291     644.3       1.0      2.5      4.9      501     0.00%
+
+orders placed 1529, paid 1529, cooked 1449
+payment time p50 2004 ms, p99 2007 ms
+dropped iterations (k6 couldn't start a visit on time) 0
+max VUs 563
+
+644.3 req/s, menu p99 3 ms, failed 0% (orders 0%), dropped 0%, nginx errors 0: passed
+=== step 200x (3m)
+MULT=200  orders/s=16.667  visits/s=41.67  tablets=50  tablet polls=10000 every 10s  duration=3m
+
+request        count     req/s    p50 ms   p95 ms   p99 ms   max ms   failed
+login             752       3.9       355      486      498      501     0.00%
+verify            752       3.9       358      493      500      502     0.00%
+me               7501      39.1       1.6      3.3      5.0       13     0.00%
+near             7501      39.1       1.4      2.5      3.8      9.8     0.00%
+menu            30004     156.5       1.8      3.4      5.3       15     0.00%
+order            3023      15.8       4.1      6.9      9.5       15     0.00%
+pay              3023      15.8       4.6      7.1       10       19     0.00%
+status           6043      31.5       1.7      3.3      5.2       15     0.00%
+tablet_poll    180001     939.0       1.1      2.1      3.6       16     0.00%
+accept           2872      15.0       2.9      4.9      7.0       12     0.00%
+ready            2872      15.0       3.1      5.3      7.3       13     0.00%
+ALL            244344    1274.7       1.2      3.5      6.4      502     0.00%
+
+orders placed 3023, paid 3023, cooked 2872
+payment time p50 2004 ms, p99 2010 ms
+dropped iterations (k6 couldn't start a visit on time) 0
+max VUs 1125
+
+1274.7 req/s, menu p99 5 ms, failed 0% (orders 0%), dropped 0%, nginx errors 0: passed
+=== step 500x (3m)
+MULT=500  orders/s=41.667  visits/s=104.17  tablets=50  tablet polls=25000 every 10s  duration=3m
+
+request        count     req/s    p50 ms   p95 ms   p99 ms   max ms   failed
+login            1843       9.2       299      486      500      511    28.00%
+verify           1843       9.2       838     1082     1160     1234    29.57%
+me              18206      90.9      1059     1373     1434     1472    24.63%
+near            13721      68.5       523      687      731      771    27.51%
+menu            26808     133.9       996     1383     1435     2296    25.44%
+order            1215       6.1       9.9      659      700      746    22.55%
+pay               941       4.7       6.0     2505     2682     2774    17.32%
+status           1158       5.8       1.2     1222     1273     1336    10.79%
+tablet_poll    444300    2219.3       559      711     3281    58492    15.95%
+accept          27893     139.3      1715     1905     1970     2015     0.85%
+ready             586       2.9      1522     1882     1929     1998     0.51%
+ALL            538514    2690.0       569     1572     2294    58492    16.30%
+
+orders placed 941, paid 653, cooked 583
+payment time p50 2006 ms, p99 6365 ms
+dropped iterations (k6 couldn't start a visit on time) 5689
+max VUs 6468
+
+time="2026-12-21T10:53:21Z" level=error msg="thresholds on metrics 'http_req_duration, http_req_duration{name:accept}, http_req_duration{name:menu}, http_req_duration{name:me}, http_req_duration{name:pay}, http_req_duration{name:ready}, http_req_duration{name:status}, http_req_duration{name:tablet_poll}, http_req_duration{name:verify}, http_req_failed, http_req_failed{name:login}, http_req_failed{name:menu}, http_req_failed{name:me}, http_req_failed{name:near}, http_req_failed{name:order}, http_req_failed{name:pay}, http_req_failed{name:status}, http_req_failed{name:tablet_poll}, http_req_failed{name:verify}' have been crossed"
+2690 req/s, menu p99 1435 ms, failed 16.3% (orders 22.551%), dropped 1.21%, nginx errors 0: FAILED
+stopping: the server didn't keep up at 500x
+results in results/2026-12-21-proof/02-ceiling
+02-ceiling: last passed 200, first failed 500
+== 3. closer to the limit
+copying the scripts
+removing orders from earlier tests, and refreshing Postgres's statistics
+recording the setup
+starting the monitors
+warming up for a minute at 1x (not recorded)
+=== step 350x (3m)
+MULT=350  orders/s=29.167  visits/s=72.92  tablets=50  tablet polls=17500 every 10s  duration=3m
+
+request        count     req/s    p50 ms   p95 ms   p99 ms   max ms   failed
+login            1365       6.6       332      490      503      509    14.87%
+verify           1365       6.6       778      973     1021     1125    14.21%
+me              12770      61.6       913     1078     1120     1165    13.00%
+near            11110      53.6       450      550      576     2259    13.56%
+menu            31818     153.5       875     1070     1112     1164    12.20%
+order            2311      11.1       429      549      569      626    11.51%
+pay              2045       9.9      1709     2113     2163     2248     9.78%
+status           2401      11.6       471     1065     1097     1154     9.20%
+tablet_poll    310434    1497.6       471      559     1025    60000     8.21%
+accept          76418     368.6      1465     1624     1667     4343     1.24%
+ready            1607       7.8      1413     1611     1648     1693     1.12%
+ALL            453644    2188.4       496     1552     1652    60000     7.62%
+
+orders placed 2045, paid 1624, cooked 1589
+payment time p50 2544 ms, p99 7691 ms
+dropped iterations (k6 couldn't start a visit on time) 4729
+max VUs 4756
+
+time="2026-12-21T11:00:50Z" level=error msg="thresholds on metrics 'http_req_duration, http_req_duration{name:accept}, http_req_duration{name:menu}, http_req_duration{name:me}, http_req_duration{name:pay}, http_req_duration{name:ready}, http_req_duration{name:status}, http_req_duration{name:tablet_poll}, http_req_duration{name:verify}, http_req_failed, http_req_failed{name:accept}, http_req_failed{name:login}, http_req_failed{name:menu}, http_req_failed{name:me}, http_req_failed{name:near}, http_req_failed{name:order}, http_req_failed{name:pay}, http_req_failed{name:ready}, http_req_failed{name:status}, http_req_failed{name:tablet_poll}, http_req_failed{name:verify}' have been crossed"
+2188.4 req/s, menu p99 1112 ms, failed 7.62% (orders 11.51%), dropped 1.44%, nginx errors 0: FAILED
+=== step 275x (3m)
+MULT=275  orders/s=22.917  visits/s=57.29  tablets=50  tablet polls=13750 every 10s  duration=3m
+
+request        count     req/s    p50 ms   p95 ms   p99 ms   max ms   failed
+login            1053       5.5       350      488      499      501     0.00%
+verify           1053       5.5       357      489      501      505     0.00%
+me              10313      54.3       2.3      7.9       15       28     0.00%
+near            10313      54.3       1.8      5.1      8.9       52     0.00%
+menu            41248     217.3       2.5      8.7       16       31     0.00%
+order            4024      21.2       5.8       11       14       24     0.00%
+pay              4024      21.2       6.1       19       32       46     0.00%
+status           8034      42.3       2.4      8.7       15       29     0.00%
+tablet_poll    247501    1304.0       1.5      5.0      8.5       20     0.00%
+accept           3856      20.3       4.1       13       25       43     0.00%
+ready            3845      20.3       4.4       12       24       44     0.00%
+ALL            335264    1766.4       1.8      6.8       15      505     0.00%
+
+orders placed 4024, paid 4024, cooked 3845
+payment time p50 2006 ms, p99 2022 ms
+dropped iterations (k6 couldn't start a visit on time) 0
+max VUs 1548
+
+1766.4 req/s, menu p99 16 ms, failed 0% (orders 0%), dropped 0%, nginx errors 0: passed
+=== step 313x (3m)
+MULT=313  orders/s=26.083  visits/s=65.21  tablets=50  tablet polls=15650 every 10s  duration=3m
+
+request        count     req/s    p50 ms   p95 ms   p99 ms   max ms   failed
+login            1131       5.9       340      484      498      501     0.00%
+verify           1131       5.9       352      490      502      528     0.00%
+me              11738      61.1       3.1       30       47       71     0.00%
+near            11738      61.1       2.5       16       24      108     0.00%
+menu            46944     244.3       3.6       30       45       75     0.00%
+order            4603      24.0       6.9       21       29       51     0.00%
+pay              4603      24.0       8.1       59       88      135     0.00%
+status           9195      47.8       3.5       31       46       71     0.00%
+tablet_poll    281702    1465.7       2.1       16       24       43     0.00%
+accept           4927      25.6       6.8       59       83      108     0.00%
+ready            4371      22.7       6.3       45       67      108     0.00%
+ALL            382083    1988.0       2.5       20       48      528     0.00%
+
+orders placed 4603, paid 4603, cooked 4371
+payment time p50 2010 ms, p99 2058 ms
+dropped iterations (k6 couldn't start a visit on time) 0
+max VUs 1762
+
+1988 req/s, menu p99 45 ms, failed 0% (orders 0%), dropped 0%, nginx errors 0: passed
+=== step 332x (3m)
+MULT=332  orders/s=27.667  visits/s=69.17  tablets=50  tablet polls=16600 every 10s  duration=3m
+
+request        count     req/s    p50 ms   p95 ms   p99 ms   max ms   failed
+login            1154       5.7       343      490      502      506    10.23%
+verify           1154       5.7       750      977     1026     1066    12.22%
+me              12090      59.7       878     1081     1116     1139     9.64%
+near            10924      54.0       415      548      573    27904    10.17%
+menu            34228     169.1       756     1071     1113    11415     8.87%
+order            2716      13.4       361      546      577      601     8.47%
+pay              2486      12.3      1334     2100     2173     2216     8.81%
+status           3262      16.1        38     1050     1103     1137     5.18%
+tablet_poll    294031    1453.0       463      555      753    59929     6.01%
+accept          78288     386.9      1494     1616     1648     2254     1.42%
+ready            2095      10.4      1240     1593     1638     1684     0.86%
+ALL            442428    2186.3       498     1554     1640    59929     5.65%
+
+orders placed 2486, paid 2098, cooked 2077
+payment time p50 2380 ms, p99 7934 ms
+dropped iterations (k6 couldn't start a visit on time) 4989
+max VUs 4577
+
+time="2026-12-21T11:13:25Z" level=error msg="thresholds on metrics 'http_req_duration, http_req_duration{name:accept}, http_req_duration{name:menu}, http_req_duration{name:me}, http_req_duration{name:pay}, http_req_duration{name:ready}, http_req_duration{name:status}, http_req_duration{name:verify}, http_req_failed, http_req_failed{name:accept}, http_req_failed{name:login}, http_req_failed{name:menu}, http_req_failed{name:me}, http_req_failed{name:near}, http_req_failed{name:order}, http_req_failed{name:pay}, http_req_failed{name:status}, http_req_failed{name:tablet_poll}, http_req_failed{name:verify}' have been crossed"
+2186.3 req/s, menu p99 1113 ms, failed 5.65% (orders 8.468%), dropped 1.6%, nginx errors 0: FAILED
+the limit is between 313x (passed) and 332x (failed)
+results in results/2026-12-21-proof/03-ceiling-closer
+03-ceiling-closer: last passed 313, first failed 332
+== 4. 313x for 2h
+copying the scripts
+removing orders from earlier tests, and refreshing Postgres's statistics
+recording the setup
+starting the monitors
+warming up for a minute at 1x (not recorded)
+=== step 313x (2h)
+aurants/27/orders?status=paid\": read tcp 10.0.1.239:44696->65.0.184.43:443: read: connection reset by peer"
+MULT=313  orders/s=26.083  visits/s=65.21  tablets=50  tablet polls=15650 every 10s  duration=2h
+
+request        count     req/s    p50 ms   p95 ms   p99 ms   max ms   failed
+login           46747       6.5       336      490      503      569    12.37%
+verify          46747       6.5       805      986     1028     1339    12.72%
+me             463241      64.1       955     1071     1103    30717    11.11%
+near           411757      57.0       474      549      576    20232    12.38%
+menu          1200365     166.1       934     1066     1099    31028    12.26%
+order           85390      11.8       472      552      579     5375    13.47%
+pay             73888      10.2      1869     2105     2152     2528    12.54%
+status          67382       9.3       935     1069     1102     1451    12.61%
+tablet_poll  11174681    1546.1       485      557     1021    60001     7.32%
+accept        3600752     498.2      1483     1595     1630    33820     0.71%
+ready           64463       8.9      1472     1596     1632     2004     0.62%
+ALL          17235413    2384.7       509     1550     1626    60001     6.58%
+
+orders placed 73888, paid 56126, cooked 64064
+payment time p50 2630 ms, p99 9020 ms
+dropped iterations (k6 couldn't start a visit on time) 93642
+max VUs 4421
+
+time="2026-12-21T13:18:51Z" level=error msg="thresholds on metrics 'http_req_duration, http_req_duration{name:accept}, http_req_duration{name:menu}, http_req_duration{name:me}, http_req_duration{name:pay}, http_req_duration{name:ready}, http_req_duration{name:status}, http_req_duration{name:tablet_poll}, http_req_duration{name:verify}, http_req_failed, http_req_failed{name:login}, http_req_failed{name:menu}, http_req_failed{name:me}, http_req_failed{name:near}, http_req_failed{name:order}, http_req_failed{name:pay}, http_req_failed{name:status}, http_req_failed{name:tablet_poll}, http_req_failed{name:verify}' have been crossed"
+04-long-run: last passed none, first failed none
+deleting the machines
+saved the certificate to infra/secrets/letsencrypt-food-api.sys0.in.tar.gz
+[0m[1mtls_private_key.ssh: Refreshing state... [id=6a4ff96c86c22f80dbbb10060caa835b215e5202][0m
+[0m[1mdata.http.my_ip: Reading...[0m[0m
+[0m[1mdata.cloudflare_zone.this: Reading...[0m[0m
+[0m[1mlocal_sensitive_file.ssh_key: Refreshing state... [id=3405d9a9ab2c6194fc6e29a082d9cf4ee98f5f17][0m
+[0m[1mdata.http.my_ip: Read complete after 1s [id=https://ipv4.icanhazip.com][0m
+[0m[1mdata.cloudflare_zone.this: Read complete after 1s [id=b78388df460a2e38311e505fc7575add][0m
+[0m[1mdata.aws_ssm_parameter.ubuntu: Reading...[0m[0m
+[0m[1maws_key_pair.this: Refreshing state... [id=the-food-app-8805a89bacb50a66fa36f10de1][0m
+[0m[1maws_vpc.this: Refreshing state... [id=vpc-0480be3421c72425b][0m
+[0m[1mdata.aws_ssm_parameter.ubuntu: Read complete after 1s [id=/aws/service/canonical/ubuntu/server/26.04/stable/current/arm64/hvm/ebs-gp3/ami-id][0m
+[0m[1maws_internet_gateway.this: Refreshing state... [id=igw-0817edda53dbdbf90][0m
+[0m[1maws_subnet.private: Refreshing state... [id=subnet-08b7a6e64db895d33][0m
+[0m[1maws_subnet.public: Refreshing state... [id=subnet-05a7a7b42efa22a66][0m
+[0m[1maws_security_group.runner: Refreshing state... [id=sg-0488c5f6c6de8c5b5][0m
+[0m[1maws_route_table.public: Refreshing state... [id=rtb-00e0ea626e0a4832b][0m
+[0m[1maws_security_group.proxy: Refreshing state... [id=sg-05f7eb173d82a944e][0m
+[0m[1maws_instance.runner: Refreshing state... [id=i-025481b66af9e2384][0m
+[0m[1maws_route_table_association.public: Refreshing state... [id=rtbassoc-09ab72d4dac8a7c3a][0m
+[0m[1maws_security_group.api: Refreshing state... [id=sg-086a8c449032f53d0][0m
+[0m[1maws_instance.proxy: Refreshing state... [id=i-08c3408366774f013][0m
+[0m[1maws_security_group.db: Refreshing state... [id=sg-085465ac3eff17a94][0m
+[0m[1maws_instance.api: Refreshing state... [id=i-0f09cd5dbe3eb03a0][0m
+[0m[1maws_instance.db: Refreshing state... [id=i-0e58377046a51b034][0m
+[0m[1maws_route_table.private: Refreshing state... [id=rtb-0825907e6e52a67c3][0m
+[0m[1mlocal_file.ssh_config: Refreshing state... [id=b6d5cfbcf5130837fea427891da6380f13b8a854][0m
+[0m[1mcloudflare_dns_record.api: Refreshing state... [id=56bb9e5a3cf260676a73e0661a5f9577][0m
+[0m[1maws_route_table_association.private: Refreshing state... [id=rtbassoc-092efa2aa8d5516d3][0m
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  [31m-[0m destroy[0m
+
+Terraform will perform the following actions:
+
+[1m  # aws_instance.api[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_instance" "api" {
+      [31m-[0m[0m ami                                  = "ami-02123583a98e735a3" [90m-> null[0m[0m
+      [31m-[0m[0m arn                                  = "arn:aws:ec2:ap-south-1:050362280114:instance/i-0f09cd5dbe3eb03a0" [90m-> null[0m[0m
+      [31m-[0m[0m associate_public_ip_address          = false [90m-> null[0m[0m
+      [31m-[0m[0m availability_zone                    = "ap-south-1a" [90m-> null[0m[0m
+      [31m-[0m[0m disable_api_stop                     = false [90m-> null[0m[0m
+      [31m-[0m[0m disable_api_termination              = false [90m-> null[0m[0m
+      [31m-[0m[0m ebs_optimized                        = false [90m-> null[0m[0m
+      [31m-[0m[0m force_destroy                        = false [90m-> null[0m[0m
+      [31m-[0m[0m get_password_data                    = false [90m-> null[0m[0m
+      [31m-[0m[0m hibernation                          = false [90m-> null[0m[0m
+      [31m-[0m[0m id                                   = "i-0f09cd5dbe3eb03a0" [90m-> null[0m[0m
+      [31m-[0m[0m instance_initiated_shutdown_behavior = "terminate" [90m-> null[0m[0m
+      [31m-[0m[0m instance_state                       = "running" [90m-> null[0m[0m
+      [31m-[0m[0m instance_type                        = "c7g.medium" [90m-> null[0m[0m
+      [31m-[0m[0m ipv6_address_count                   = 0 [90m-> null[0m[0m
+      [31m-[0m[0m ipv6_addresses                       = [] [90m-> null[0m[0m
+      [31m-[0m[0m key_name                             = "the-food-app-8805a89bacb50a66fa36f10de1" [90m-> null[0m[0m
+      [31m-[0m[0m monitoring                           = false [90m-> null[0m[0m
+      [31m-[0m[0m placement_partition_number           = 0 [90m-> null[0m[0m
+      [31m-[0m[0m primary_network_interface_id         = "eni-0962014dbae2aabb9" [90m-> null[0m[0m
+      [31m-[0m[0m private_dns                          = "ip-10-0-2-10.ap-south-1.compute.internal" [90m-> null[0m[0m
+      [31m-[0m[0m private_ip                           = "10.0.2.10" [90m-> null[0m[0m
+      [31m-[0m[0m region                               = "ap-south-1" [90m-> null[0m[0m
+      [31m-[0m[0m secondary_private_ips                = [] [90m-> null[0m[0m
+      [31m-[0m[0m security_groups                      = [] [90m-> null[0m[0m
+      [31m-[0m[0m source_dest_check                    = true [90m-> null[0m[0m
+      [31m-[0m[0m subnet_id                            = "subnet-08b7a6e64db895d33" [90m-> null[0m[0m
+      [31m-[0m[0m tags                                 = {
+          [31m-[0m[0m "Name" = "the-food-app-api"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tags_all                             = {
+          [31m-[0m[0m "Name"    = "the-food-app-api"
+          [31m-[0m[0m "Project" = "the-food-app"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tenancy                              = "default" [90m-> null[0m[0m
+      [31m-[0m[0m user_data                            = <<-EOT
+            #!/bin/bash
+            shutdown -h +360
+        EOT [90m-> null[0m[0m
+      [31m-[0m[0m user_data_replace_on_change          = false [90m-> null[0m[0m
+      [31m-[0m[0m vpc_security_group_ids               = [
+          [31m-[0m[0m "sg-086a8c449032f53d0",
+        ] [90m-> null[0m[0m
+        [90m# (10 unchanged attributes hidden)[0m[0m
+
+      [31m-[0m[0m capacity_reservation_specification {
+          [31m-[0m[0m capacity_reservation_preference = "open" [90m-> null[0m[0m
+        }
+
+      [31m-[0m[0m cpu_options {
+          [31m-[0m[0m core_count            = 1 [90m-> null[0m[0m
+          [31m-[0m[0m threads_per_core      = 1 [90m-> null[0m[0m
+            [90m# (2 unchanged attributes hidden)[0m[0m
+        }
+
+      [31m-[0m[0m enclave_options {
+          [31m-[0m[0m enabled = false [90m-> null[0m[0m
+        }
+
+      [31m-[0m[0m maintenance_options {
+          [31m-[0m[0m auto_recovery = "default" [90m-> null[0m[0m
+        }
+
+      [31m-[0m[0m metadata_options {
+          [31m-[0m[0m http_endpoint               = "enabled" [90m-> null[0m[0m
+          [31m-[0m[0m http_protocol_ipv6          = "disabled" [90m-> null[0m[0m
+          [31m-[0m[0m http_put_response_hop_limit = 2 [90m-> null[0m[0m
+          [31m-[0m[0m http_tokens                 = "required" [90m-> null[0m[0m
+          [31m-[0m[0m instance_metadata_tags      = "disabled" [90m-> null[0m[0m
+        }
+
+      [31m-[0m[0m primary_network_interface {
+          [31m-[0m[0m delete_on_termination = true [90m-> null[0m[0m
+          [31m-[0m[0m network_interface_id  = "eni-0962014dbae2aabb9" [90m-> null[0m[0m
+        }
+
+      [31m-[0m[0m private_dns_name_options {
+          [31m-[0m[0m enable_resource_name_dns_a_record    = false [90m-> null[0m[0m
+          [31m-[0m[0m enable_resource_name_dns_aaaa_record = false [90m-> null[0m[0m
+          [31m-[0m[0m hostname_type                        = "ip-name" [90m-> null[0m[0m
+        }
+
+      [31m-[0m[0m root_block_device {
+          [31m-[0m[0m delete_on_termination = true [90m-> null[0m[0m
+          [31m-[0m[0m device_name           = "/dev/sda1" [90m-> null[0m[0m
+          [31m-[0m[0m encrypted             = false [90m-> null[0m[0m
+          [31m-[0m[0m iops                  = 3000 [90m-> null[0m[0m
+          [31m-[0m[0m tags                  = {} [90m-> null[0m[0m
+          [31m-[0m[0m tags_all              = {
+              [31m-[0m[0m "Project" = "the-food-app"
+            } [90m-> null[0m[0m
+          [31m-[0m[0m throughput            = 125 [90m-> null[0m[0m
+          [31m-[0m[0m volume_id             = "vol-04f89e819ad271aaa" [90m-> null[0m[0m
+          [31m-[0m[0m volume_size           = 20 [90m-> null[0m[0m
+          [31m-[0m[0m volume_type           = "gp3" [90m-> null[0m[0m
+            [90m# (1 unchanged attribute hidden)[0m[0m
+        }
+    }
+
+[1m  # aws_instance.db[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_instance" "db" {
+      [31m-[0m[0m ami                                  = "ami-02123583a98e735a3" [90m-> null[0m[0m
+      [31m-[0m[0m arn                                  = "arn:aws:ec2:ap-south-1:050362280114:instance/i-0e58377046a51b034" [90m-> null[0m[0m
+      [31m-[0m[0m associate_public_ip_address          = false [90m-> null[0m[0m
+      [31m-[0m[0m availability_zone                    = "ap-south-1a" [90m-> null[0m[0m
+      [31m-[0m[0m disable_api_stop                     = false [90m-> null[0m[0m
+      [31m-[0m[0m disable_api_termination              = false [90m-> null[0m[0m
+      [31m-[0m[0m ebs_optimized                        = false [90m-> null[0m[0m
+      [31m-[0m[0m force_destroy                        = false [90m-> null[0m[0m
+      [31m-[0m[0m get_password_data                    = false [90m-> null[0m[0m
+      [31m-[0m[0m hibernation                          = false [90m-> null[0m[0m
+      [31m-[0m[0m id                                   = "i-0e58377046a51b034" [90m-> null[0m[0m
+      [31m-[0m[0m instance_initiated_shutdown_behavior = "terminate" [90m-> null[0m[0m
+      [31m-[0m[0m instance_state                       = "running" [90m-> null[0m[0m
+      [31m-[0m[0m instance_type                        = "c7g.medium" [90m-> null[0m[0m
+      [31m-[0m[0m ipv6_address_count                   = 0 [90m-> null[0m[0m
+      [31m-[0m[0m ipv6_addresses                       = [] [90m-> null[0m[0m
+      [31m-[0m[0m key_name                             = "the-food-app-8805a89bacb50a66fa36f10de1" [90m-> null[0m[0m
+      [31m-[0m[0m monitoring                           = false [90m-> null[0m[0m
+      [31m-[0m[0m placement_partition_number           = 0 [90m-> null[0m[0m
+      [31m-[0m[0m primary_network_interface_id         = "eni-0f89620d7a8bc9c33" [90m-> null[0m[0m
+      [31m-[0m[0m private_dns                          = "ip-10-0-2-20.ap-south-1.compute.internal" [90m-> null[0m[0m
+      [31m-[0m[0m private_ip                           = "10.0.2.20" [90m-> null[0m[0m
+      [31m-[0m[0m region                               = "ap-south-1" [90m-> null[0m[0m
+      [31m-[0m[0m secondary_private_ips                = [] [90m-> null[0m[0m
+      [31m-[0m[0m security_groups                      = [] [90m-> null[0m[0m
+      [31m-[0m[0m source_dest_check                    = true [90m-> null[0m[0m
+      [31m-[0m[0m subnet_id                            = "subnet-08b7a6e64db895d33" [90m-> null[0m[0m
+      [31m-[0m[0m tags                                 = {
+          [31m-[0m[0m "Name" = "the-food-app-db"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tags_all                             = {
+          [31m-[0m[0m "Name"    = "the-food-app-db"
+          [31m-[0m[0m "Project" = "the-food-app"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tenancy                              = "default" [90m-> null[0m[0m
+      [31m-[0m[0m user_data                            = <<-EOT
+            #!/bin/bash
+            shutdown -h +360
+        EOT [90m-> null[0m[0m
+      [31m-[0m[0m user_data_replace_on_change          = false [90m-> null[0m[0m
+      [31m-[0m[0m vpc_security_group_ids               = [
+          [31m-[0m[0m "sg-085465ac3eff17a94",
+        ] [90m-> null[0m[0m
+        [90m# (10 unchanged attributes hidden)[0m[0m
+
+      [31m-[0m[0m capacity_reservation_specification {
+          [31m-[0m[0m capacity_reservation_preference = "open" [90m-> null[0m[0m
+        }
+
+      [31m-[0m[0m cpu_options {
+          [31m-[0m[0m core_count            = 1 [90m-> null[0m[0m
+          [31m-[0m[0m threads_per_core      = 1 [90m-> null[0m[0m
+            [90m# (2 unchanged attributes hidden)[0m[0m
+        }
+
+      [31m-[0m[0m enclave_options {
+          [31m-[0m[0m enabled = false [90m-> null[0m[0m
+        }
+
+      [31m-[0m[0m maintenance_options {
+          [31m-[0m[0m auto_recovery = "default" [90m-> null[0m[0m
+        }
+
+      [31m-[0m[0m metadata_options {
+          [31m-[0m[0m http_endpoint               = "enabled" [90m-> null[0m[0m
+          [31m-[0m[0m http_protocol_ipv6          = "disabled" [90m-> null[0m[0m
+          [31m-[0m[0m http_put_response_hop_limit = 2 [90m-> null[0m[0m
+          [31m-[0m[0m http_tokens                 = "required" [90m-> null[0m[0m
+          [31m-[0m[0m instance_metadata_tags      = "disabled" [90m-> null[0m[0m
+        }
+
+      [31m-[0m[0m primary_network_interface {
+          [31m-[0m[0m delete_on_termination = true [90m-> null[0m[0m
+          [31m-[0m[0m network_interface_id  = "eni-0f89620d7a8bc9c33" [90m-> null[0m[0m
+        }
+
+      [31m-[0m[0m private_dns_name_options {
+          [31m-[0m[0m enable_resource_name_dns_a_record    = false [90m-> null[0m[0m
+          [31m-[0m[0m enable_resource_name_dns_aaaa_record = false [90m-> null[0m[0m
+          [31m-[0m[0m hostname_type                        = "ip-name" [90m-> null[0m[0m
+        }
+
+      [31m-[0m[0m root_block_device {
+          [31m-[0m[0m delete_on_termination = true [90m-> null[0m[0m
+          [31m-[0m[0m device_name           = "/dev/sda1" [90m-> null[0m[0m
+          [31m-[0m[0m encrypted             = false [90m-> null[0m[0m
+          [31m-[0m[0m iops                  = 3000 [90m-> null[0m[0m
+          [31m-[0m[0m tags                  = {} [90m-> null[0m[0m
+          [31m-[0m[0m tags_all              = {
+              [31m-[0m[0m "Project" = "the-food-app"
+            } [90m-> null[0m[0m
+          [31m-[0m[0m throughput            = 125 [90m-> null[0m[0m
+          [31m-[0m[0m volume_id             = "vol-0ffca4cf60c90a28e" [90m-> null[0m[0m
+          [31m-[0m[0m volume_size           = 20 [90m-> null[0m[0m
+          [31m-[0m[0m volume_type           = "gp3" [90m-> null[0m[0m
+            [90m# (1 unchanged attribute hidden)[0m[0m
+        }
+    }
+
+[1m  # aws_instance.proxy[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_instance" "proxy" {
+      [31m-[0m[0m ami                                  = "ami-02123583a98e735a3" [90m-> null[0m[0m
+      [31m-[0m[0m arn                                  = "arn:aws:ec2:ap-south-1:050362280114:instance/i-08c3408366774f013" [90m-> null[0m[0m
+      [31m-[0m[0m associate_public_ip_address          = true [90m-> null[0m[0m
+      [31m-[0m[0m availability_zone                    = "ap-south-1a" [90m-> null[0m[0m
+      [31m-[0m[0m disable_api_stop                     = false [90m-> null[0m[0m
+      [31m-[0m[0m disable_api_termination              = false [90m-> null[0m[0m
+      [31m-[0m[0m ebs_optimized                        = false [90m-> null[0m[0m
+      [31m-[0m[0m force_destroy                        = false [90m-> null[0m[0m
+      [31m-[0m[0m get_password_data                    = false [90m-> null[0m[0m
+      [31m-[0m[0m hibernation                          = false [90m-> null[0m[0m
+      [31m-[0m[0m id                                   = "i-08c3408366774f013" [90m-> null[0m[0m
+      [31m-[0m[0m instance_initiated_shutdown_behavior = "terminate" [90m-> null[0m[0m
+      [31m-[0m[0m instance_state                       = "running" [90m-> null[0m[0m
+      [31m-[0m[0m instance_type                        = "c7g.medium" [90m-> null[0m[0m
+      [31m-[0m[0m ipv6_address_count                   = 0 [90m-> null[0m[0m
+      [31m-[0m[0m ipv6_addresses                       = [] [90m-> null[0m[0m
+      [31m-[0m[0m key_name                             = "the-food-app-8805a89bacb50a66fa36f10de1" [90m-> null[0m[0m
+      [31m-[0m[0m monitoring                           = false [90m-> null[0m[0m
+      [31m-[0m[0m placement_partition_number           = 0 [90m-> null[0m[0m
+      [31m-[0m[0m primary_network_interface_id         = "eni-00da16a8f7f270e58" [90m-> null[0m[0m
+      [31m-[0m[0m private_dns                          = "ip-10-0-1-88.ap-south-1.compute.internal" [90m-> null[0m[0m
+      [31m-[0m[0m private_ip                           = "10.0.1.88" [90m-> null[0m[0m
+      [31m-[0m[0m public_dns                           = "ec2-65-0-184-43.ap-south-1.compute.amazonaws.com" [90m-> null[0m[0m
+      [31m-[0m[0m public_ip                            = "65.0.184.43" [90m-> null[0m[0m
+      [31m-[0m[0m region                               = "ap-south-1" [90m-> null[0m[0m
+      [31m-[0m[0m secondary_private_ips                = [] [90m-> null[0m[0m
+      [31m-[0m[0m security_groups                      = [] [90m-> null[0m[0m
+      [31m-[0m[0m source_dest_check                    = false [90m-> null[0m[0m
+      [31m-[0m[0m subnet_id                            = "subnet-05a7a7b42efa22a66" [90m-> null[0m[0m
+      [31m-[0m[0m tags                                 = {
+          [31m-[0m[0m "Name" = "the-food-app-proxy"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tags_all                             = {
+          [31m-[0m[0m "Name"    = "the-food-app-proxy"
+          [31m-[0m[0m "Project" = "the-food-app"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tenancy                              = "default" [90m-> null[0m[0m
+      [31m-[0m[0m user_data                            = <<-EOT
+            #!/bin/bash
+            shutdown -h +360
+            sysctl -w net.ipv4.ip_forward=1
+            IFACE=$(ip -4 route show default | awk '{print $5}')
+            if command -v iptables > /dev/null; then
+              iptables -t nat -A POSTROUTING -s 10.0.2.0/24 -o "$IFACE" -j MASQUERADE
+            else
+              nft add table ip nat
+              nft add chain ip nat postrouting '{ type nat hook postrouting priority 100 ; }'
+              nft add rule ip nat postrouting ip saddr 10.0.2.0/24 oifname "$IFACE" masquerade
+            fi
+        EOT [90m-> null[0m[0m
+      [31m-[0m[0m user_data_replace_on_change          = false [90m-> null[0m[0m
+      [31m-[0m[0m vpc_security_group_ids               = [
+          [31m-[0m[0m "sg-05f7eb173d82a944e",
+        ] [90m-> null[0m[0m
+        [90m# (8 unchanged attributes hidden)[0m[0m
+
+      [31m-[0m[0m capacity_reservation_specification {
+          [31m-[0m[0m capacity_reservation_preference = "open" [90m-> null[0m[0m
+        }
+
+      [31m-[0m[0m cpu_options {
+          [31m-[0m[0m core_count            = 1 [90m-> null[0m[0m
+          [31m-[0m[0m threads_per_core      = 1 [90m-> null[0m[0m
+            [90m# (2 unchanged attributes hidden)[0m[0m
+        }
+
+      [31m-[0m[0m enclave_options {
+          [31m-[0m[0m enabled = false [90m-> null[0m[0m
+        }
+
+      [31m-[0m[0m maintenance_options {
+          [31m-[0m[0m auto_recovery = "default" [90m-> null[0m[0m
+        }
+
+      [31m-[0m[0m metadata_options {
+          [31m-[0m[0m http_endpoint               = "enabled" [90m-> null[0m[0m
+          [31m-[0m[0m http_protocol_ipv6          = "disabled" [90m-> null[0m[0m
+          [31m-[0m[0m http_put_response_hop_limit = 2 [90m-> null[0m[0m
+          [31m-[0m[0m http_tokens                 = "required" [90m-> null[0m[0m
+          [31m-[0m[0m instance_metadata_tags      = "disabled" [90m-> null[0m[0m
+        }
+
+      [31m-[0m[0m primary_network_interface {
+          [31m-[0m[0m delete_on_termination = true [90m-> null[0m[0m
+          [31m-[0m[0m network_interface_id  = "eni-00da16a8f7f270e58" [90m-> null[0m[0m
+        }
+
+      [31m-[0m[0m private_dns_name_options {
+          [31m-[0m[0m enable_resource_name_dns_a_record    = false [90m-> null[0m[0m
+          [31m-[0m[0m enable_resource_name_dns_aaaa_record = false [90m-> null[0m[0m
+          [31m-[0m[0m hostname_type                        = "ip-name" [90m-> null[0m[0m
+        }
+
+      [31m-[0m[0m root_block_device {
+          [31m-[0m[0m delete_on_termination = true [90m-> null[0m[0m
+          [31m-[0m[0m device_name           = "/dev/sda1" [90m-> null[0m[0m
+          [31m-[0m[0m encrypted             = false [90m-> null[0m[0m
+          [31m-[0m[0m iops                  = 3000 [90m-> null[0m[0m
+          [31m-[0m[0m tags                  = {} [90m-> null[0m[0m
+          [31m-[0m[0m tags_all              = {
+              [31m-[0m[0m "Project" = "the-food-app"
+            } [90m-> null[0m[0m
+          [31m-[0m[0m throughput            = 125 [90m-> null[0m[0m
+          [31m-[0m[0m volume_id             = "vol-0a3146d1131db42cb" [90m-> null[0m[0m
+          [31m-[0m[0m volume_size           = 20 [90m-> null[0m[0m
+          [31m-[0m[0m volume_type           = "gp3" [90m-> null[0m[0m
+            [90m# (1 unchanged attribute hidden)[0m[0m
+        }
+    }
+
+[1m  # aws_instance.runner[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_instance" "runner" {
+      [31m-[0m[0m ami                                  = "ami-02123583a98e735a3" [90m-> null[0m[0m
+      [31m-[0m[0m arn                                  = "arn:aws:ec2:ap-south-1:050362280114:instance/i-025481b66af9e2384" [90m-> null[0m[0m
+      [31m-[0m[0m associate_public_ip_address          = true [90m-> null[0m[0m
+      [31m-[0m[0m availability_zone                    = "ap-south-1a" [90m-> null[0m[0m
+      [31m-[0m[0m disable_api_stop                     = false [90m-> null[0m[0m
+      [31m-[0m[0m disable_api_termination              = false [90m-> null[0m[0m
+      [31m-[0m[0m ebs_optimized                        = false [90m-> null[0m[0m
+      [31m-[0m[0m force_destroy                        = false [90m-> null[0m[0m
+      [31m-[0m[0m get_password_data                    = false [90m-> null[0m[0m
+      [31m-[0m[0m hibernation                          = false [90m-> null[0m[0m
+      [31m-[0m[0m id                                   = "i-025481b66af9e2384" [90m-> null[0m[0m
+      [31m-[0m[0m instance_initiated_shutdown_behavior = "terminate" [90m-> null[0m[0m
+      [31m-[0m[0m instance_state                       = "running" [90m-> null[0m[0m
+      [31m-[0m[0m instance_type                        = "c7g.2xlarge" [90m-> null[0m[0m
+      [31m-[0m[0m ipv6_address_count                   = 0 [90m-> null[0m[0m
+      [31m-[0m[0m ipv6_addresses                       = [] [90m-> null[0m[0m
+      [31m-[0m[0m key_name                             = "the-food-app-8805a89bacb50a66fa36f10de1" [90m-> null[0m[0m
+      [31m-[0m[0m monitoring                           = false [90m-> null[0m[0m
+      [31m-[0m[0m placement_partition_number           = 0 [90m-> null[0m[0m
+      [31m-[0m[0m primary_network_interface_id         = "eni-0637bef9ebb5b5bf7" [90m-> null[0m[0m
+      [31m-[0m[0m private_dns                          = "ip-10-0-1-239.ap-south-1.compute.internal" [90m-> null[0m[0m
+      [31m-[0m[0m private_ip                           = "10.0.1.239" [90m-> null[0m[0m
+      [31m-[0m[0m public_dns                           = "ec2-52-66-201-18.ap-south-1.compute.amazonaws.com" [90m-> null[0m[0m
+      [31m-[0m[0m public_ip                            = "52.66.201.18" [90m-> null[0m[0m
+      [31m-[0m[0m region                               = "ap-south-1" [90m-> null[0m[0m
+      [31m-[0m[0m secondary_private_ips                = [] [90m-> null[0m[0m
+      [31m-[0m[0m security_groups                      = [] [90m-> null[0m[0m
+      [31m-[0m[0m source_dest_check                    = true [90m-> null[0m[0m
+      [31m-[0m[0m subnet_id                            = "subnet-05a7a7b42efa22a66" [90m-> null[0m[0m
+      [31m-[0m[0m tags                                 = {
+          [31m-[0m[0m "Name" = "the-food-app-runner"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tags_all                             = {
+          [31m-[0m[0m "Name"    = "the-food-app-runner"
+          [31m-[0m[0m "Project" = "the-food-app"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tenancy                              = "default" [90m-> null[0m[0m
+      [31m-[0m[0m user_data                            = <<-EOT
+            #!/bin/bash
+            shutdown -h +360
+        EOT [90m-> null[0m[0m
+      [31m-[0m[0m user_data_replace_on_change          = false [90m-> null[0m[0m
+      [31m-[0m[0m vpc_security_group_ids               = [
+          [31m-[0m[0m "sg-0488c5f6c6de8c5b5",
+        ] [90m-> null[0m[0m
+        [90m# (8 unchanged attributes hidden)[0m[0m
+
+      [31m-[0m[0m capacity_reservation_specification {
+          [31m-[0m[0m capacity_reservation_preference = "open" [90m-> null[0m[0m
+        }
+
+      [31m-[0m[0m cpu_options {
+          [31m-[0m[0m core_count            = 8 [90m-> null[0m[0m
+          [31m-[0m[0m threads_per_core      = 1 [90m-> null[0m[0m
+            [90m# (2 unchanged attributes hidden)[0m[0m
+        }
+
+      [31m-[0m[0m enclave_options {
+          [31m-[0m[0m enabled = false [90m-> null[0m[0m
+        }
+
+      [31m-[0m[0m maintenance_options {
+          [31m-[0m[0m auto_recovery = "default" [90m-> null[0m[0m
+        }
+
+      [31m-[0m[0m metadata_options {
+          [31m-[0m[0m http_endpoint               = "enabled" [90m-> null[0m[0m
+          [31m-[0m[0m http_protocol_ipv6          = "disabled" [90m-> null[0m[0m
+          [31m-[0m[0m http_put_response_hop_limit = 2 [90m-> null[0m[0m
+          [31m-[0m[0m http_tokens                 = "required" [90m-> null[0m[0m
+          [31m-[0m[0m instance_metadata_tags      = "disabled" [90m-> null[0m[0m
+        }
+
+      [31m-[0m[0m primary_network_interface {
+          [31m-[0m[0m delete_on_termination = true [90m-> null[0m[0m
+          [31m-[0m[0m network_interface_id  = "eni-0637bef9ebb5b5bf7" [90m-> null[0m[0m
+        }
+
+      [31m-[0m[0m private_dns_name_options {
+          [31m-[0m[0m enable_resource_name_dns_a_record    = false [90m-> null[0m[0m
+          [31m-[0m[0m enable_resource_name_dns_aaaa_record = false [90m-> null[0m[0m
+          [31m-[0m[0m hostname_type                        = "ip-name" [90m-> null[0m[0m
+        }
+
+      [31m-[0m[0m root_block_device {
+          [31m-[0m[0m delete_on_termination = true [90m-> null[0m[0m
+          [31m-[0m[0m device_name           = "/dev/sda1" [90m-> null[0m[0m
+          [31m-[0m[0m encrypted             = false [90m-> null[0m[0m
+          [31m-[0m[0m iops                  = 3000 [90m-> null[0m[0m
+          [31m-[0m[0m tags                  = {} [90m-> null[0m[0m
+          [31m-[0m[0m tags_all              = {
+              [31m-[0m[0m "Project" = "the-food-app"
+            } [90m-> null[0m[0m
+          [31m-[0m[0m throughput            = 125 [90m-> null[0m[0m
+          [31m-[0m[0m volume_id             = "vol-047ae90f30e7d550f" [90m-> null[0m[0m
+          [31m-[0m[0m volume_size           = 20 [90m-> null[0m[0m
+          [31m-[0m[0m volume_type           = "gp3" [90m-> null[0m[0m
+            [90m# (1 unchanged attribute hidden)[0m[0m
+        }
+    }
+
+[1m  # aws_internet_gateway.this[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_internet_gateway" "this" {
+      [31m-[0m[0m arn      = "arn:aws:ec2:ap-south-1:050362280114:internet-gateway/igw-0817edda53dbdbf90" [90m-> null[0m[0m
+      [31m-[0m[0m id       = "igw-0817edda53dbdbf90" [90m-> null[0m[0m
+      [31m-[0m[0m owner_id = "050362280114" [90m-> null[0m[0m
+      [31m-[0m[0m region   = "ap-south-1" [90m-> null[0m[0m
+      [31m-[0m[0m tags     = {} [90m-> null[0m[0m
+      [31m-[0m[0m tags_all = {
+          [31m-[0m[0m "Project" = "the-food-app"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m vpc_id   = "vpc-0480be3421c72425b" [90m-> null[0m[0m
+    }
+
+[1m  # aws_key_pair.this[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_key_pair" "this" {
+      [31m-[0m[0m arn             = "arn:aws:ec2:ap-south-1:050362280114:key-pair/the-food-app-8805a89bacb50a66fa36f10de1" [90m-> null[0m[0m
+      [31m-[0m[0m fingerprint     = "8enjBPhxeGgyBkw/jPUvNh6UucEDFCb7AgVlqHREDig=" [90m-> null[0m[0m
+      [31m-[0m[0m id              = "the-food-app-8805a89bacb50a66fa36f10de1" [90m-> null[0m[0m
+      [31m-[0m[0m key_name        = "the-food-app-8805a89bacb50a66fa36f10de1" [90m-> null[0m[0m
+      [31m-[0m[0m key_name_prefix = "the-food-app-" [90m-> null[0m[0m
+      [31m-[0m[0m key_pair_id     = "key-053b379cf15282e36" [90m-> null[0m[0m
+      [31m-[0m[0m key_type        = "ed25519" [90m-> null[0m[0m
+      [31m-[0m[0m public_key      = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIL/aB37WfArZKmvDI99qYe4pcXm4uuYnm+7pUjKvFqxD" [90m-> null[0m[0m
+      [31m-[0m[0m region          = "ap-south-1" [90m-> null[0m[0m
+      [31m-[0m[0m tags            = {} [90m-> null[0m[0m
+      [31m-[0m[0m tags_all        = {
+          [31m-[0m[0m "Project" = "the-food-app"
+        } [90m-> null[0m[0m
+    }
+
+[1m  # aws_route_table.private[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_route_table" "private" {
+      [31m-[0m[0m arn              = "arn:aws:ec2:ap-south-1:050362280114:route-table/rtb-0825907e6e52a67c3" [90m-> null[0m[0m
+      [31m-[0m[0m id               = "rtb-0825907e6e52a67c3" [90m-> null[0m[0m
+      [31m-[0m[0m owner_id         = "050362280114" [90m-> null[0m[0m
+      [31m-[0m[0m propagating_vgws = [] [90m-> null[0m[0m
+      [31m-[0m[0m region           = "ap-south-1" [90m-> null[0m[0m
+      [31m-[0m[0m route            = [
+          [31m-[0m[0m {
+              [31m-[0m[0m cidr_block                 = "0.0.0.0/0"
+              [31m-[0m[0m network_interface_id       = "eni-00da16a8f7f270e58"
+                [90m# (12 unchanged attributes hidden)[0m[0m
+            },
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m tags             = {} [90m-> null[0m[0m
+      [31m-[0m[0m tags_all         = {
+          [31m-[0m[0m "Project" = "the-food-app"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m vpc_id           = "vpc-0480be3421c72425b" [90m-> null[0m[0m
+    }
+
+[1m  # aws_route_table.public[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_route_table" "public" {
+      [31m-[0m[0m arn              = "arn:aws:ec2:ap-south-1:050362280114:route-table/rtb-00e0ea626e0a4832b" [90m-> null[0m[0m
+      [31m-[0m[0m id               = "rtb-00e0ea626e0a4832b" [90m-> null[0m[0m
+      [31m-[0m[0m owner_id         = "050362280114" [90m-> null[0m[0m
+      [31m-[0m[0m propagating_vgws = [] [90m-> null[0m[0m
+      [31m-[0m[0m region           = "ap-south-1" [90m-> null[0m[0m
+      [31m-[0m[0m route            = [
+          [31m-[0m[0m {
+              [31m-[0m[0m cidr_block                 = "0.0.0.0/0"
+              [31m-[0m[0m gateway_id                 = "igw-0817edda53dbdbf90"
+                [90m# (12 unchanged attributes hidden)[0m[0m
+            },
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m tags             = {} [90m-> null[0m[0m
+      [31m-[0m[0m tags_all         = {
+          [31m-[0m[0m "Project" = "the-food-app"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m vpc_id           = "vpc-0480be3421c72425b" [90m-> null[0m[0m
+    }
+
+[1m  # aws_route_table_association.private[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_route_table_association" "private" {
+      [31m-[0m[0m id             = "rtbassoc-092efa2aa8d5516d3" [90m-> null[0m[0m
+      [31m-[0m[0m region         = "ap-south-1" [90m-> null[0m[0m
+      [31m-[0m[0m route_table_id = "rtb-0825907e6e52a67c3" [90m-> null[0m[0m
+      [31m-[0m[0m subnet_id      = "subnet-08b7a6e64db895d33" [90m-> null[0m[0m
+        [90m# (1 unchanged attribute hidden)[0m[0m
+    }
+
+[1m  # aws_route_table_association.public[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_route_table_association" "public" {
+      [31m-[0m[0m id             = "rtbassoc-09ab72d4dac8a7c3a" [90m-> null[0m[0m
+      [31m-[0m[0m region         = "ap-south-1" [90m-> null[0m[0m
+      [31m-[0m[0m route_table_id = "rtb-00e0ea626e0a4832b" [90m-> null[0m[0m
+      [31m-[0m[0m subnet_id      = "subnet-05a7a7b42efa22a66" [90m-> null[0m[0m
+        [90m# (1 unchanged attribute hidden)[0m[0m
+    }
+
+[1m  # aws_security_group.api[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_security_group" "api" {
+      [31m-[0m[0m arn                    = "arn:aws:ec2:ap-south-1:050362280114:security-group/sg-086a8c449032f53d0" [90m-> null[0m[0m
+      [31m-[0m[0m description            = "Managed by Terraform" [90m-> null[0m[0m
+      [31m-[0m[0m egress                 = [
+          [31m-[0m[0m {
+              [31m-[0m[0m cidr_blocks      = [
+                  [31m-[0m[0m "0.0.0.0/0",
+                ]
+              [31m-[0m[0m from_port        = 0
+              [31m-[0m[0m ipv6_cidr_blocks = []
+              [31m-[0m[0m prefix_list_ids  = []
+              [31m-[0m[0m protocol         = "-1"
+              [31m-[0m[0m security_groups  = []
+              [31m-[0m[0m self             = false
+              [31m-[0m[0m to_port          = 0
+                [90m# (1 unchanged attribute hidden)[0m[0m
+            },
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m id                     = "sg-086a8c449032f53d0" [90m-> null[0m[0m
+      [31m-[0m[0m ingress                = [
+          [31m-[0m[0m {
+              [31m-[0m[0m cidr_blocks      = []
+              [31m-[0m[0m description      = "Our API server, from nginx only"
+              [31m-[0m[0m from_port        = 8080
+              [31m-[0m[0m ipv6_cidr_blocks = []
+              [31m-[0m[0m prefix_list_ids  = []
+              [31m-[0m[0m protocol         = "tcp"
+              [31m-[0m[0m security_groups  = [
+                  [31m-[0m[0m "sg-05f7eb173d82a944e",
+                ]
+              [31m-[0m[0m self             = false
+              [31m-[0m[0m to_port          = 8080
+            },
+          [31m-[0m[0m {
+              [31m-[0m[0m cidr_blocks      = []
+              [31m-[0m[0m description      = "SSH, through the proxy machine"
+              [31m-[0m[0m from_port        = 22
+              [31m-[0m[0m ipv6_cidr_blocks = []
+              [31m-[0m[0m prefix_list_ids  = []
+              [31m-[0m[0m protocol         = "tcp"
+              [31m-[0m[0m security_groups  = [
+                  [31m-[0m[0m "sg-05f7eb173d82a944e",
+                ]
+              [31m-[0m[0m self             = false
+              [31m-[0m[0m to_port          = 22
+            },
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m name                   = "the-food-app-api-1e41b2a3180faaef9758164314" [90m-> null[0m[0m
+      [31m-[0m[0m name_prefix            = "the-food-app-api-" [90m-> null[0m[0m
+      [31m-[0m[0m owner_id               = "050362280114" [90m-> null[0m[0m
+      [31m-[0m[0m region                 = "ap-south-1" [90m-> null[0m[0m
+      [31m-[0m[0m revoke_rules_on_delete = false [90m-> null[0m[0m
+      [31m-[0m[0m tags                   = {} [90m-> null[0m[0m
+      [31m-[0m[0m tags_all               = {
+          [31m-[0m[0m "Project" = "the-food-app"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m vpc_id                 = "vpc-0480be3421c72425b" [90m-> null[0m[0m
+    }
+
+[1m  # aws_security_group.db[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_security_group" "db" {
+      [31m-[0m[0m arn                    = "arn:aws:ec2:ap-south-1:050362280114:security-group/sg-085465ac3eff17a94" [90m-> null[0m[0m
+      [31m-[0m[0m description            = "Managed by Terraform" [90m-> null[0m[0m
+      [31m-[0m[0m egress                 = [
+          [31m-[0m[0m {
+              [31m-[0m[0m cidr_blocks      = [
+                  [31m-[0m[0m "0.0.0.0/0",
+                ]
+              [31m-[0m[0m from_port        = 0
+              [31m-[0m[0m ipv6_cidr_blocks = []
+              [31m-[0m[0m prefix_list_ids  = []
+              [31m-[0m[0m protocol         = "-1"
+              [31m-[0m[0m security_groups  = []
+              [31m-[0m[0m self             = false
+              [31m-[0m[0m to_port          = 0
+                [90m# (1 unchanged attribute hidden)[0m[0m
+            },
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m id                     = "sg-085465ac3eff17a94" [90m-> null[0m[0m
+      [31m-[0m[0m ingress                = [
+          [31m-[0m[0m {
+              [31m-[0m[0m cidr_blocks      = []
+              [31m-[0m[0m description      = "Postgres, from the API server only"
+              [31m-[0m[0m from_port        = 5432
+              [31m-[0m[0m ipv6_cidr_blocks = []
+              [31m-[0m[0m prefix_list_ids  = []
+              [31m-[0m[0m protocol         = "tcp"
+              [31m-[0m[0m security_groups  = [
+                  [31m-[0m[0m "sg-086a8c449032f53d0",
+                ]
+              [31m-[0m[0m self             = false
+              [31m-[0m[0m to_port          = 5432
+            },
+          [31m-[0m[0m {
+              [31m-[0m[0m cidr_blocks      = []
+              [31m-[0m[0m description      = "SSH, through the proxy machine"
+              [31m-[0m[0m from_port        = 22
+              [31m-[0m[0m ipv6_cidr_blocks = []
+              [31m-[0m[0m prefix_list_ids  = []
+              [31m-[0m[0m protocol         = "tcp"
+              [31m-[0m[0m security_groups  = [
+                  [31m-[0m[0m "sg-05f7eb173d82a944e",
+                ]
+              [31m-[0m[0m self             = false
+              [31m-[0m[0m to_port          = 22
+            },
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m name                   = "the-food-app-db-3e5e773e6b692de7367d425531" [90m-> null[0m[0m
+      [31m-[0m[0m name_prefix            = "the-food-app-db-" [90m-> null[0m[0m
+      [31m-[0m[0m owner_id               = "050362280114" [90m-> null[0m[0m
+      [31m-[0m[0m region                 = "ap-south-1" [90m-> null[0m[0m
+      [31m-[0m[0m revoke_rules_on_delete = false [90m-> null[0m[0m
+      [31m-[0m[0m tags                   = {} [90m-> null[0m[0m
+      [31m-[0m[0m tags_all               = {
+          [31m-[0m[0m "Project" = "the-food-app"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m vpc_id                 = "vpc-0480be3421c72425b" [90m-> null[0m[0m
+    }
+
+[1m  # aws_security_group.proxy[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_security_group" "proxy" {
+      [31m-[0m[0m arn                    = "arn:aws:ec2:ap-south-1:050362280114:security-group/sg-05f7eb173d82a944e" [90m-> null[0m[0m
+      [31m-[0m[0m description            = "Managed by Terraform" [90m-> null[0m[0m
+      [31m-[0m[0m egress                 = [
+          [31m-[0m[0m {
+              [31m-[0m[0m cidr_blocks      = [
+                  [31m-[0m[0m "0.0.0.0/0",
+                ]
+              [31m-[0m[0m from_port        = 0
+              [31m-[0m[0m ipv6_cidr_blocks = []
+              [31m-[0m[0m prefix_list_ids  = []
+              [31m-[0m[0m protocol         = "-1"
+              [31m-[0m[0m security_groups  = []
+              [31m-[0m[0m self             = false
+              [31m-[0m[0m to_port          = 0
+                [90m# (1 unchanged attribute hidden)[0m[0m
+            },
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m id                     = "sg-05f7eb173d82a944e" [90m-> null[0m[0m
+      [31m-[0m[0m ingress                = [
+          [31m-[0m[0m {
+              [31m-[0m[0m cidr_blocks      = [
+                  [31m-[0m[0m "0.0.0.0/0",
+                ]
+              [31m-[0m[0m description      = "HTTP: the Lets Encrypt check, and the redirect to HTTPS"
+              [31m-[0m[0m from_port        = 80
+              [31m-[0m[0m ipv6_cidr_blocks = []
+              [31m-[0m[0m prefix_list_ids  = []
+              [31m-[0m[0m protocol         = "tcp"
+              [31m-[0m[0m security_groups  = []
+              [31m-[0m[0m self             = false
+              [31m-[0m[0m to_port          = 80
+            },
+          [31m-[0m[0m {
+              [31m-[0m[0m cidr_blocks      = [
+                  [31m-[0m[0m "0.0.0.0/0",
+                ]
+              [31m-[0m[0m description      = "HTTPS: the app"
+              [31m-[0m[0m from_port        = 443
+              [31m-[0m[0m ipv6_cidr_blocks = []
+              [31m-[0m[0m prefix_list_ids  = []
+              [31m-[0m[0m protocol         = "tcp"
+              [31m-[0m[0m security_groups  = []
+              [31m-[0m[0m self             = false
+              [31m-[0m[0m to_port          = 443
+            },
+          [31m-[0m[0m {
+              [31m-[0m[0m cidr_blocks      = [
+                  [31m-[0m[0m "10.0.2.0/24",
+                ]
+              [31m-[0m[0m description      = "Downloads from the private machines, forwarded to the internet"
+              [31m-[0m[0m from_port        = 0
+              [31m-[0m[0m ipv6_cidr_blocks = []
+              [31m-[0m[0m prefix_list_ids  = []
+              [31m-[0m[0m protocol         = "-1"
+              [31m-[0m[0m security_groups  = []
+              [31m-[0m[0m self             = false
+              [31m-[0m[0m to_port          = 0
+            },
+          [31m-[0m[0m {
+              [31m-[0m[0m cidr_blocks      = [
+                  [31m-[0m[0m "185.136.12.165/32",
+                ]
+              [31m-[0m[0m description      = "SSH, from your IP only"
+              [31m-[0m[0m from_port        = 22
+              [31m-[0m[0m ipv6_cidr_blocks = []
+              [31m-[0m[0m prefix_list_ids  = []
+              [31m-[0m[0m protocol         = "tcp"
+              [31m-[0m[0m security_groups  = []
+              [31m-[0m[0m self             = false
+              [31m-[0m[0m to_port          = 22
+            },
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m name                   = "the-food-app-proxy-7e1c6e43cdb43a225942b31a8f" [90m-> null[0m[0m
+      [31m-[0m[0m name_prefix            = "the-food-app-proxy-" [90m-> null[0m[0m
+      [31m-[0m[0m owner_id               = "050362280114" [90m-> null[0m[0m
+      [31m-[0m[0m region                 = "ap-south-1" [90m-> null[0m[0m
+      [31m-[0m[0m revoke_rules_on_delete = false [90m-> null[0m[0m
+      [31m-[0m[0m tags                   = {} [90m-> null[0m[0m
+      [31m-[0m[0m tags_all               = {
+          [31m-[0m[0m "Project" = "the-food-app"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m vpc_id                 = "vpc-0480be3421c72425b" [90m-> null[0m[0m
+    }
+
+[1m  # aws_security_group.runner[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_security_group" "runner" {
+      [31m-[0m[0m arn                    = "arn:aws:ec2:ap-south-1:050362280114:security-group/sg-0488c5f6c6de8c5b5" [90m-> null[0m[0m
+      [31m-[0m[0m description            = "Managed by Terraform" [90m-> null[0m[0m
+      [31m-[0m[0m egress                 = [
+          [31m-[0m[0m {
+              [31m-[0m[0m cidr_blocks      = [
+                  [31m-[0m[0m "0.0.0.0/0",
+                ]
+              [31m-[0m[0m from_port        = 0
+              [31m-[0m[0m ipv6_cidr_blocks = []
+              [31m-[0m[0m prefix_list_ids  = []
+              [31m-[0m[0m protocol         = "-1"
+              [31m-[0m[0m security_groups  = []
+              [31m-[0m[0m self             = false
+              [31m-[0m[0m to_port          = 0
+                [90m# (1 unchanged attribute hidden)[0m[0m
+            },
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m id                     = "sg-0488c5f6c6de8c5b5" [90m-> null[0m[0m
+      [31m-[0m[0m ingress                = [
+          [31m-[0m[0m {
+              [31m-[0m[0m cidr_blocks      = [
+                  [31m-[0m[0m "185.136.12.165/32",
+                ]
+              [31m-[0m[0m description      = "SSH, from your IP only"
+              [31m-[0m[0m from_port        = 22
+              [31m-[0m[0m ipv6_cidr_blocks = []
+              [31m-[0m[0m prefix_list_ids  = []
+              [31m-[0m[0m protocol         = "tcp"
+              [31m-[0m[0m security_groups  = []
+              [31m-[0m[0m self             = false
+              [31m-[0m[0m to_port          = 22
+            },
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m name                   = "the-food-app-runner-5c4d0c4c21c8839bd94853b24a" [90m-> null[0m[0m
+      [31m-[0m[0m name_prefix            = "the-food-app-runner-" [90m-> null[0m[0m
+      [31m-[0m[0m owner_id               = "050362280114" [90m-> null[0m[0m
+      [31m-[0m[0m region                 = "ap-south-1" [90m-> null[0m[0m
+      [31m-[0m[0m revoke_rules_on_delete = false [90m-> null[0m[0m
+      [31m-[0m[0m tags                   = {} [90m-> null[0m[0m
+      [31m-[0m[0m tags_all               = {
+          [31m-[0m[0m "Project" = "the-food-app"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m vpc_id                 = "vpc-0480be3421c72425b" [90m-> null[0m[0m
+    }
+
+[1m  # aws_subnet.private[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_subnet" "private" {
+      [31m-[0m[0m arn                                            = "arn:aws:ec2:ap-south-1:050362280114:subnet/subnet-08b7a6e64db895d33" [90m-> null[0m[0m
+      [31m-[0m[0m assign_ipv6_address_on_creation                = false [90m-> null[0m[0m
+      [31m-[0m[0m availability_zone                              = "ap-south-1a" [90m-> null[0m[0m
+      [31m-[0m[0m availability_zone_id                           = "aps1-az1" [90m-> null[0m[0m
+      [31m-[0m[0m cidr_block                                     = "10.0.2.0/24" [90m-> null[0m[0m
+      [31m-[0m[0m enable_dns64                                   = false [90m-> null[0m[0m
+      [31m-[0m[0m enable_lni_at_device_index                     = 0 [90m-> null[0m[0m
+      [31m-[0m[0m enable_resource_name_dns_a_record_on_launch    = false [90m-> null[0m[0m
+      [31m-[0m[0m enable_resource_name_dns_aaaa_record_on_launch = false [90m-> null[0m[0m
+      [31m-[0m[0m id                                             = "subnet-08b7a6e64db895d33" [90m-> null[0m[0m
+      [31m-[0m[0m ipv6_native                                    = false [90m-> null[0m[0m
+      [31m-[0m[0m map_customer_owned_ip_on_launch                = false [90m-> null[0m[0m
+      [31m-[0m[0m map_public_ip_on_launch                        = false [90m-> null[0m[0m
+      [31m-[0m[0m owner_id                                       = "050362280114" [90m-> null[0m[0m
+      [31m-[0m[0m private_dns_hostname_type_on_launch            = "ip-name" [90m-> null[0m[0m
+      [31m-[0m[0m region                                         = "ap-south-1" [90m-> null[0m[0m
+      [31m-[0m[0m tags                                           = {
+          [31m-[0m[0m "Name" = "the-food-app-private"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tags_all                                       = {
+          [31m-[0m[0m "Name"    = "the-food-app-private"
+          [31m-[0m[0m "Project" = "the-food-app"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m vpc_id                                         = "vpc-0480be3421c72425b" [90m-> null[0m[0m
+        [90m# (4 unchanged attributes hidden)[0m[0m
+    }
+
+[1m  # aws_subnet.public[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_subnet" "public" {
+      [31m-[0m[0m arn                                            = "arn:aws:ec2:ap-south-1:050362280114:subnet/subnet-05a7a7b42efa22a66" [90m-> null[0m[0m
+      [31m-[0m[0m assign_ipv6_address_on_creation                = false [90m-> null[0m[0m
+      [31m-[0m[0m availability_zone                              = "ap-south-1a" [90m-> null[0m[0m
+      [31m-[0m[0m availability_zone_id                           = "aps1-az1" [90m-> null[0m[0m
+      [31m-[0m[0m cidr_block                                     = "10.0.1.0/24" [90m-> null[0m[0m
+      [31m-[0m[0m enable_dns64                                   = false [90m-> null[0m[0m
+      [31m-[0m[0m enable_lni_at_device_index                     = 0 [90m-> null[0m[0m
+      [31m-[0m[0m enable_resource_name_dns_a_record_on_launch    = false [90m-> null[0m[0m
+      [31m-[0m[0m enable_resource_name_dns_aaaa_record_on_launch = false [90m-> null[0m[0m
+      [31m-[0m[0m id                                             = "subnet-05a7a7b42efa22a66" [90m-> null[0m[0m
+      [31m-[0m[0m ipv6_native                                    = false [90m-> null[0m[0m
+      [31m-[0m[0m map_customer_owned_ip_on_launch                = false [90m-> null[0m[0m
+      [31m-[0m[0m map_public_ip_on_launch                        = true [90m-> null[0m[0m
+      [31m-[0m[0m owner_id                                       = "050362280114" [90m-> null[0m[0m
+      [31m-[0m[0m private_dns_hostname_type_on_launch            = "ip-name" [90m-> null[0m[0m
+      [31m-[0m[0m region                                         = "ap-south-1" [90m-> null[0m[0m
+      [31m-[0m[0m tags                                           = {
+          [31m-[0m[0m "Name" = "the-food-app-public"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tags_all                                       = {
+          [31m-[0m[0m "Name"    = "the-food-app-public"
+          [31m-[0m[0m "Project" = "the-food-app"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m vpc_id                                         = "vpc-0480be3421c72425b" [90m-> null[0m[0m
+        [90m# (4 unchanged attributes hidden)[0m[0m
+    }
+
+[1m  # aws_vpc.this[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_vpc" "this" {
+      [31m-[0m[0m arn                                  = "arn:aws:ec2:ap-south-1:050362280114:vpc/vpc-0480be3421c72425b" [90m-> null[0m[0m
+      [31m-[0m[0m assign_generated_ipv6_cidr_block     = false [90m-> null[0m[0m
+      [31m-[0m[0m cidr_block                           = "10.0.0.0/16" [90m-> null[0m[0m
+      [31m-[0m[0m default_network_acl_id               = "acl-0a5fd1e05998e3067" [90m-> null[0m[0m
+      [31m-[0m[0m default_route_table_id               = "rtb-057b5933ef0bf0723" [90m-> null[0m[0m
+      [31m-[0m[0m default_security_group_id            = "sg-0b4a84275f69a0637" [90m-> null[0m[0m
+      [31m-[0m[0m dhcp_options_id                      = "dopt-63d11808" [90m-> null[0m[0m
+      [31m-[0m[0m enable_dns_hostnames                 = true [90m-> null[0m[0m
+      [31m-[0m[0m enable_dns_support                   = true [90m-> null[0m[0m
+      [31m-[0m[0m enable_network_address_usage_metrics = false [90m-> null[0m[0m
+      [31m-[0m[0m id                                   = "vpc-0480be3421c72425b" [90m-> null[0m[0m
+      [31m-[0m[0m instance_tenancy                     = "default" [90m-> null[0m[0m
+      [31m-[0m[0m ipv6_netmask_length                  = 0 [90m-> null[0m[0m
+      [31m-[0m[0m main_route_table_id                  = "rtb-057b5933ef0bf0723" [90m-> null[0m[0m
+      [31m-[0m[0m owner_id                             = "050362280114" [90m-> null[0m[0m
+      [31m-[0m[0m region                               = "ap-south-1" [90m-> null[0m[0m
+      [31m-[0m[0m tags                                 = {
+          [31m-[0m[0m "Name" = "the-food-app"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tags_all                             = {
+          [31m-[0m[0m "Name"    = "the-food-app"
+          [31m-[0m[0m "Project" = "the-food-app"
+        } [90m-> null[0m[0m
+        [90m# (4 unchanged attributes hidden)[0m[0m
+    }
+
+[1m  # cloudflare_dns_record.api[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "cloudflare_dns_record" "api" {
+      [31m-[0m[0m content                 = "65.0.184.43" [90m-> null[0m[0m
+      [31m-[0m[0m created_on              = "2026-12-21T09:43:26Z" [90m-> null[0m[0m
+      [31m-[0m[0m id                      = "56bb9e5a3cf260676a73e0661a5f9577" [90m-> null[0m[0m
+      [31m-[0m[0m include_shadow_metadata = false [90m-> null[0m[0m
+      [31m-[0m[0m meta                    = jsonencode({})
+      [31m-[0m[0m modified_on             = "2026-12-21T09:43:26Z" [90m-> null[0m[0m
+      [31m-[0m[0m name                    = "food-api.sys0.in" [90m-> null[0m[0m
+      [31m-[0m[0m proxiable               = true [90m-> null[0m[0m
+      [31m-[0m[0m proxied                 = false [90m-> null[0m[0m
+      [31m-[0m[0m settings                = {} [90m-> null[0m[0m
+      [31m-[0m[0m tags                    = [] [90m-> null[0m[0m
+      [31m-[0m[0m ttl                     = 60 [90m-> null[0m[0m
+      [31m-[0m[0m type                    = "A" [90m-> null[0m[0m
+      [31m-[0m[0m zone_id                 = "b78388df460a2e38311e505fc7575add" [90m-> null[0m[0m
+    }
+
+[1m  # local_file.ssh_config[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "local_file" "ssh_config" {
+      [31m-[0m[0m content              = <<-EOT
+            Host *
+              User ubuntu
+              IdentityFile /Users/codersgyan/Documents/toolings/the-food-app/infra/secrets/ssh-key.pem
+              IdentitiesOnly yes
+              UserKnownHostsFile /Users/codersgyan/Documents/toolings/the-food-app/infra/secrets/known_hosts
+              StrictHostKeyChecking accept-new
+              ServerAliveInterval 30
+              ConnectTimeout 10
+            
+            Host proxy
+              HostName 65.0.184.43
+            
+            Host runner
+              HostName 52.66.201.18
+            
+            Host api
+              HostName 10.0.2.10
+              ProxyJump proxy
+            
+            Host db
+              HostName 10.0.2.20
+              ProxyJump proxy
+        EOT [90m-> null[0m[0m
+      [31m-[0m[0m content_base64sha256 = "/JprS/1BtQKRXq92tRdQ8FW9NmBfKwqdgbxeBQ35/Hk=" [90m-> null[0m[0m
+      [31m-[0m[0m content_base64sha512 = "1YBFnwlhbdJ7pfD6gXrBRAPuU6d6IZfM2UliEMar3HK0HqNQ2qxJwTnhB2LTO6BIwSLs9D4IcI72ejRV/j+z0g==" [90m-> null[0m[0m
+      [31m-[0m[0m content_md5          = "20493ea016474bb19d004b5eb4b68e1a" [90m-> null[0m[0m
+      [31m-[0m[0m content_sha1         = "b6d5cfbcf5130837fea427891da6380f13b8a854" [90m-> null[0m[0m
+      [31m-[0m[0m content_sha256       = "fc9a6b4bfd41b502915eaf76b51750f055bd36605f2b0a9d81bc5e050df9fc79" [90m-> null[0m[0m
+      [31m-[0m[0m content_sha512       = "d580459f09616dd27ba5f0fa817ac14403ee53a77a2197ccd9496210c6abdc72b41ea350daac49c139e10762d33ba048c122ecf43e08708ef67a3455fe3fb3d2" [90m-> null[0m[0m
+      [31m-[0m[0m directory_permission = "0777" [90m-> null[0m[0m
+      [31m-[0m[0m file_permission      = "0600" [90m-> null[0m[0m
+      [31m-[0m[0m filename             = "./secrets/ssh_config" [90m-> null[0m[0m
+      [31m-[0m[0m id                   = "b6d5cfbcf5130837fea427891da6380f13b8a854" [90m-> null[0m[0m
+    }
+
+[1m  # local_sensitive_file.ssh_key[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "local_sensitive_file" "ssh_key" {
+      [31m-[0m[0m content              = (sensitive value) [90m-> null[0m[0m
+      [31m-[0m[0m content_base64sha256 = "MS0ZhHSyo7y+nJ2cDu7YU9d1DYKrLMDV+UswtiV15Q0=" [90m-> null[0m[0m
+      [31m-[0m[0m content_base64sha512 = "bRkW55LI8J2wiTV5kBqlQQ8sXTpFQowPDPRP/FTuNwPUP3np8qqG2wPlbBme2wnyQxNL8xrBkCUWzwEOjrdzMQ==" [90m-> null[0m[0m
+      [31m-[0m[0m content_md5          = "47da8a9c760a7e67ff3539374f265c64" [90m-> null[0m[0m
+      [31m-[0m[0m content_sha1         = "3405d9a9ab2c6194fc6e29a082d9cf4ee98f5f17" [90m-> null[0m[0m
+      [31m-[0m[0m content_sha256       = "312d198474b2a3bcbe9c9d9c0eeed853d7750d82ab2cc0d5f94b30b62575e50d" [90m-> null[0m[0m
+      [31m-[0m[0m content_sha512       = "6d1916e792c8f09db0893579901aa5410f2c5d3a45428c0f0cf44ffc54ee3703d43f79e9f2aa86db03e56c199edb09f243134bf31ac1902516cf010e8eb77331" [90m-> null[0m[0m
+      [31m-[0m[0m directory_permission = "0700" [90m-> null[0m[0m
+      [31m-[0m[0m file_permission      = "0600" [90m-> null[0m[0m
+      [31m-[0m[0m filename             = "./secrets/ssh-key.pem" [90m-> null[0m[0m
+      [31m-[0m[0m id                   = "3405d9a9ab2c6194fc6e29a082d9cf4ee98f5f17" [90m-> null[0m[0m
+    }
+
+[1m  # tls_private_key.ssh[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "tls_private_key" "ssh" {
+      [31m-[0m[0m algorithm                     = "ED25519" [90m-> null[0m[0m
+      [31m-[0m[0m ecdsa_curve                   = "P224" [90m-> null[0m[0m
+      [31m-[0m[0m id                            = "6a4ff96c86c22f80dbbb10060caa835b215e5202" [90m-> null[0m[0m
+      [31m-[0m[0m private_key_openssh           = (sensitive value) [90m-> null[0m[0m
+      [31m-[0m[0m private_key_pem               = (sensitive value) [90m-> null[0m[0m
+      [31m-[0m[0m private_key_pem_pkcs8         = (sensitive value) [90m-> null[0m[0m
+      [31m-[0m[0m public_key_fingerprint_md5    = "38:a0:6f:dc:55:62:33:07:8f:04:16:0b:04:f4:9e:47" [90m-> null[0m[0m
+      [31m-[0m[0m public_key_fingerprint_sha256 = "SHA256:8enjBPhxeGgyBkw/jPUvNh6UucEDFCb7AgVlqHREDig" [90m-> null[0m[0m
+      [31m-[0m[0m public_key_openssh            = <<-EOT
+            ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIL/aB37WfArZKmvDI99qYe4pcXm4uuYnm+7pUjKvFqxD
+        EOT [90m-> null[0m[0m
+      [31m-[0m[0m public_key_pem                = <<-EOT
+            -----BEGIN PUBLIC KEY-----
+            MCowBQYDK2VwAyEAv9oHftZ8Ctkqa8Mj32ph7ilxebi65ieb7ulSMq8WrEM=
+            -----END PUBLIC KEY-----
+        EOT [90m-> null[0m[0m
+      [31m-[0m[0m rsa_bits                      = 2048 [90m-> null[0m[0m
+    }
+
+[1mPlan:[0m [0m0 to add, 0 to change, 21 to destroy.
+
+Changes to Outputs:
+  [31m-[0m[0m api_private_ip = "10.0.2.10" [90m-> null[0m[0m
+  [31m-[0m[0m db_private_ip  = "10.0.2.20" [90m-> null[0m[0m
+  [31m-[0m[0m domain         = "food-api.sys0.in" [90m-> null[0m[0m
+  [31m-[0m[0m instance_ids   = {
+      [31m-[0m[0m api    = "i-0f09cd5dbe3eb03a0"
+      [31m-[0m[0m db     = "i-0e58377046a51b034"
+      [31m-[0m[0m proxy  = "i-08c3408366774f013"
+      [31m-[0m[0m runner = "i-025481b66af9e2384"
+    } [90m-> null[0m[0m
+  [31m-[0m[0m proxy_ip       = "65.0.184.43" [90m-> null[0m[0m
+  [31m-[0m[0m region         = "ap-south-1" [90m-> null[0m[0m
+  [31m-[0m[0m runner_ip      = "52.66.201.18" [90m-> null[0m[0m
+  [31m-[0m[0m ssh_config     = "/Users/codersgyan/Documents/toolings/the-food-app/infra/secrets/ssh_config" [90m-> null[0m[0m
+[0m[1mlocal_file.ssh_config: Destroying... [id=b6d5cfbcf5130837fea427891da6380f13b8a854][0m[0m
+[0m[1mlocal_file.ssh_config: Destruction complete after 0s[0m
+[0m[1mcloudflare_dns_record.api: Destroying... [id=56bb9e5a3cf260676a73e0661a5f9577][0m[0m
+[0m[1mlocal_sensitive_file.ssh_key: Destroying... [id=3405d9a9ab2c6194fc6e29a082d9cf4ee98f5f17][0m[0m
+[0m[1mlocal_sensitive_file.ssh_key: Destruction complete after 0s[0m
+[0m[1mcloudflare_dns_record.api: Destruction complete after 1s[0m
+[0m[1maws_route_table_association.public: Destroying... [id=rtbassoc-09ab72d4dac8a7c3a][0m[0m
+[0m[1maws_route_table_association.private: Destroying... [id=rtbassoc-092efa2aa8d5516d3][0m[0m
+[0m[1maws_instance.runner: Destroying... [id=i-025481b66af9e2384][0m[0m
+[0m[1maws_instance.db: Destroying... [id=i-0e58377046a51b034][0m[0m
+[0m[1maws_instance.api: Destroying... [id=i-0f09cd5dbe3eb03a0][0m[0m
+[0m[1maws_route_table_association.public: Destruction complete after 1s[0m
+[0m[1maws_route_table.public: Destroying... [id=rtb-00e0ea626e0a4832b][0m[0m
+[0m[1maws_route_table_association.private: Destruction complete after 1s[0m
+[0m[1maws_route_table.private: Destroying... [id=rtb-0825907e6e52a67c3][0m[0m
+[0m[1maws_route_table.public: Destruction complete after 1s[0m
+[0m[1maws_internet_gateway.this: Destroying... [id=igw-0817edda53dbdbf90][0m[0m
+[0m[1maws_route_table.private: Destruction complete after 2s[0m
+[0m[1maws_instance.proxy: Destroying... [id=i-08c3408366774f013][0m[0m
+[0m[1maws_instance.api: Still destroying... [id=i-0f09cd5dbe3eb03a0, 00m10s elapsed][0m[0m
+[0m[1maws_instance.runner: Still destroying... [id=i-025481b66af9e2384, 00m10s elapsed][0m[0m
+[0m[1maws_instance.db: Still destroying... [id=i-0e58377046a51b034, 00m10s elapsed][0m[0m
+[0m[1maws_internet_gateway.this: Still destroying... [id=igw-0817edda53dbdbf90, 00m10s elapsed][0m[0m
+[0m[1maws_instance.proxy: Still destroying... [id=i-08c3408366774f013, 00m10s elapsed][0m[0m
+[0m[1maws_instance.api: Still destroying... [id=i-0f09cd5dbe3eb03a0, 00m20s elapsed][0m[0m
+[0m[1maws_instance.db: Still destroying... [id=i-0e58377046a51b034, 00m20s elapsed][0m[0m
+[0m[1maws_instance.runner: Still destroying... [id=i-025481b66af9e2384, 00m20s elapsed][0m[0m
+[0m[1maws_instance.runner: Destruction complete after 22s[0m
+[0m[1maws_security_group.runner: Destroying... [id=sg-0488c5f6c6de8c5b5][0m[0m
+[0m[1maws_internet_gateway.this: Still destroying... [id=igw-0817edda53dbdbf90, 00m20s elapsed][0m[0m
+[0m[1maws_instance.proxy: Still destroying... [id=i-08c3408366774f013, 00m20s elapsed][0m[0m
+[0m[1maws_internet_gateway.this: Destruction complete after 21s[0m
+[0m[1maws_security_group.runner: Destruction complete after 1s[0m
+[0m[1maws_instance.db: Still destroying... [id=i-0e58377046a51b034, 00m30s elapsed][0m[0m
+[0m[1maws_instance.api: Still destroying... [id=i-0f09cd5dbe3eb03a0, 00m30s elapsed][0m[0m
+[0m[1maws_instance.api: Destruction complete after 32s[0m
+[0m[1maws_instance.db: Destruction complete after 32s[0m
+[0m[1maws_security_group.db: Destroying... [id=sg-085465ac3eff17a94][0m[0m
+[0m[1maws_instance.proxy: Still destroying... [id=i-08c3408366774f013, 00m30s elapsed][0m[0m
+[0m[1maws_security_group.db: Destruction complete after 2s[0m
+[0m[1maws_security_group.api: Destroying... [id=sg-086a8c449032f53d0][0m[0m
+[0m[1maws_instance.proxy: Destruction complete after 31s[0m
+[0m[1maws_key_pair.this: Destroying... [id=the-food-app-8805a89bacb50a66fa36f10de1][0m[0m
+[0m[1maws_subnet.public: Destroying... [id=subnet-05a7a7b42efa22a66][0m[0m
+[0m[1maws_key_pair.this: Destruction complete after 1s[0m
+[0m[1mtls_private_key.ssh: Destroying... [id=6a4ff96c86c22f80dbbb10060caa835b215e5202][0m[0m
+[0m[1mtls_private_key.ssh: Destruction complete after 0s[0m
+[0m[1maws_security_group.api: Destruction complete after 1s[0m
+[0m[1maws_security_group.proxy: Destroying... [id=sg-05f7eb173d82a944e][0m[0m
+[0m[1maws_subnet.public: Destruction complete after 1s[0m
+[0m[1maws_security_group.proxy: Destruction complete after 2s[0m
+[0m[1maws_subnet.private: Destroying... [id=subnet-08b7a6e64db895d33][0m[0m
+[0m[1maws_subnet.private: Destruction complete after 1s[0m
+[0m[1maws_vpc.this: Destroying... [id=vpc-0480be3421c72425b][0m[0m
+[0m[1maws_vpc.this: Destruction complete after 1s[0m
+[0m[1m[32m
+Destroy complete! Resources: 21 destroyed.[0m
+proof ended 2026-12-21T13:23:19Z. Results in loadtest/results/2026-12-21-proof

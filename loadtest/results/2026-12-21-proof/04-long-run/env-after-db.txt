@@ -1,0 +1,26 @@
+== db machine
+instance type:      c7g.medium
+availability zone:  ap-south-1a
+private address:    10.0.2.20
+vCPUs:              1
+memory:             1822 MB
+os:                 Ubuntu 26.04.1 LTS
+kernel:             7.0.0-1021-aws
+arch:               aarch64
+
+== postgres
+version:            18.7 (Debian 18.7-1.pgdg13+5)
+max_connections:    100
+shared_buffers:     128MB
+effective_cache_size:4GB
+work_mem:           4MB
+
+== data
+restaurants:        50 rows
+dishes:             2000 rows
+users:              1052 rows
+addresses:          1002 rows
+orders:             438888 rows
+order_items:        877586 rows
+database size:      203 MB
+indexes:            addresses_pkey, addresses_user_id_idx, dishes_pkey, dishes_restaurant_id_idx, goose_db_version_pkey, order_items_order_id_idx, orders_pkey, orders_restaurant_id_status_idx, restaurants_location_idx, restaurants_pkey, spatial_ref_sys_pkey, users_phone_key, users_pkey

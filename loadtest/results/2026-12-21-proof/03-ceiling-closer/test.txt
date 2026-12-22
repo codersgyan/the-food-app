@@ -1,0 +1,8 @@
+name:             ceiling-closer
+started (UTC):    2026-12-21T10:55:04Z
+target:           https://food-api.sys0.in
+multipliers:      200 500 (1x = the launch dinner rush: 1 order every 12 s, 50 tablets every 10 s)
+step length:      3m, with 30 s rest between steps
+tablets:          50, polls multiplied by the multiplier of each step
+search:           1
+note:             none

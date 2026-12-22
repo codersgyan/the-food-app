@@ -1,0 +1,3 @@
+# k6 logged 24995 Request Failed warnings in this step. They were removed from k6-04-332x.txt to keep the results small.
+# Below: the error types in the 20 seconds with the most warnings only (9548 of 24995). The exact failure rate of each request is in k6-04-332x.txt.
+    9548 level=warning "Get \"https://food-api.sys0.in/v1/restaurants/{id}/orders?status=paid\": read tcp N->N: read: connection reset by peer"

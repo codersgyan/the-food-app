@@ -1,0 +1,10 @@
+This step ran for the full 2 hours (11:18 to 13:18 UTC), but its line in
+steps.csv and its k6 JSON summary are missing. k6 logged 1,134,593 "Request
+Failed" lines, and copying that 237 MB text back to the laptop stopped run.sh
+before it wrote them. run.sh was fixed afterwards: the warnings now stay on
+the runner and only a count comes back.
+
+The step's results are in k6-01-313x.txt (k6's own summary, warnings removed):
+menu p99 1,099 ms, 6.58% of all requests failed (13.47% of POST /v1/orders),
+93,642 visits dropped, 17.2 million requests. The monitors, pg stats and
+env files are complete. Result: FAILED.

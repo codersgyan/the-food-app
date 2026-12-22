@@ -1,0 +1,21 @@
+MULT=275  orders/s=22.917  visits/s=57.29  tablets=50  tablet polls=13750 every 10s  duration=3m
+
+request        count     req/s    p50 ms   p95 ms   p99 ms   max ms   failed
+login            1053       5.5       350      488      499      501     0.00%
+verify           1053       5.5       357      489      501      505     0.00%
+me              10313      54.3       2.3      7.9       15       28     0.00%
+near            10313      54.3       1.8      5.1      8.9       52     0.00%
+menu            41248     217.3       2.5      8.7       16       31     0.00%
+order            4024      21.2       5.8       11       14       24     0.00%
+pay              4024      21.2       6.1       19       32       46     0.00%
+status           8034      42.3       2.4      8.7       15       29     0.00%
+tablet_poll    247501    1304.0       1.5      5.0      8.5       20     0.00%
+accept           3856      20.3       4.1       13       25       43     0.00%
+ready            3845      20.3       4.4       12       24       44     0.00%
+ALL            335264    1766.4       1.8      6.8       15      505     0.00%
+
+orders placed 4024, paid 4024, cooked 3845
+payment time p50 2006 ms, p99 2022 ms
+dropped iterations (k6 couldn't start a visit on time) 0
+max VUs 1548
+

@@ -1,0 +1,26 @@
+# Our API server, on its own machine. nginx, on the proxy machine, is the only
+# thing that reaches it: the API server is published on the machine's private
+# address, and the firewall lets in only the proxy. Postgres is on a third
+# machine, at DB_HOST. See deploy/README.md.
+#
+#     sudo docker compose -f compose.api.yaml --env-file /etc/food-api.env up -d --build
+
+name: the-food-app-api
+
+services:
+  api:
+    build: .
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgres://food:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in the env file}@${DB_HOST:?set DB_HOST, the database machine's private address}:5432/food?sslmode=disable
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET in the env file}
+      PAYMENT_WEBHOOK_SECRET: ${PAYMENT_WEBHOOK_SECRET:?set PAYMENT_WEBHOOK_SECRET in the env file}
+      # Optional. Left empty, the server uses its default.
+      NEAR_RADIUS_KM: ${NEAR_RADIUS_KM:-}
+      FAKEOTP_DELAY: ${FAKEOTP_DELAY:-}
+      FAKEPAY_DELAY: ${FAKEPAY_DELAY:-}
+      FAKEPAY_FAIL_RATE: ${FAKEPAY_FAIL_RATE:-}
+      FAKEPAY_DUPLICATE_RATE: ${FAKEPAY_DUPLICATE_RATE:-}
+    ports:
+      # Only on the private address, never on a public one.
+      - "${PRIVATE_IP:?set PRIVATE_IP, this machine's private address}:8080:8080"

@@ -1,0 +1,2 @@
+step,multiplier,start_utc,end_utc,req_per_s,menu_p99_ms,failed_pct,order_failed_pct,dropped_pct,nginx_errors,passed
+1,1,2026-12-21T14:01:59Z,2026-12-21T16:02:24Z,6.8,3,0,0,0,0,1
